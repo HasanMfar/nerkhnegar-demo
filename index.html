@@ -3,446 +3,2149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نرخنگار | افزونه استعلام قیمت و پیش‌فاکتور رسمی ووکامرس</title>
+  <title>نرخنگار | افزونه استعلام قیمت و پیش‌فاکتور PDF ووکامرس</title>
+  <meta name="description" content="پیش‌نمایش زنده افزونه نرخنگار برای ثبت استعلام قیمت و صدور پیش‌فاکتور ۱۱ ستونی PDF در ووکامرس؛ مناسب فروشگاه‌های کوچک با قیمت روز یا سفارشی و فروشگاه‌های عمده و شرکتی.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
   <style>
+    /* Hallmark · genre: editorial · macrostructure: Workbench · theme: Warm Paper Editorial · enrichment: none · nav: N6 · footer: Ft4
+     * Audience: Small WooCommerce stores (daily-price / custom products) + Wholesale/B2B stores + Rastchin QC reviewers
+     * Use case: Evaluate real plugin screenshots, test the interactive quote basket, inspect PDF output, and proceed to Rastchin
+     * Tone: Editorial broadsheet — warm paper, crisp ink, hairline rules, honest technical copy
+     * Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
+     */
+
     :root {
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --primary-glow: rgba(14, 165, 233, 0.35);
-      --dark-bg: #030c1b;
-      --dark-card: #0a192f;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent-gold: #f59e0b;
-      --accent-green: #10b981;
-      --border: #e2e8f0;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-      --shadow-lg: 0 12px 30px rgba(0,0,0,0.12);
+      /* Paper & Surface Palette */
+      --color-paper: #FAF7F2;
+      --color-paper-2: #F3EDE2;
+      --color-paper-3: #EAE2D4;
+      --color-surface: #FFFDF9;
+
+      /* Ink Palette */
+      --color-ink: #1A1917;
+      --color-ink-2: #3A3732;
+      --color-muted: #57534E;
+      --color-ink-inverse: #FAF7F2;
+
+      /* Hairline Rules */
+      --color-rule: #DDD5C7;
+      --color-rule-strong: #B6AC9A;
+      --color-numeral: #C4B9A5;
+
+      /* Single Restrained Deep Accent & Inverted Editorial Band */
+      --color-accent: #1B4D3E;
+      --color-accent-hover: #133A2E;
+      --color-accent-tint: #EBF2EE;
+      --color-forest-deep: #14362B;
+      --color-forest-panel: #1A4336;
+      --color-ink-inv-muted: #CBD7D0;
+      --color-rule-inv: rgba(250, 247, 242, 0.22);
+      --color-rule-inv-strong: rgba(250, 247, 242, 0.42);
+      --color-numeral-inv: rgba(250, 247, 242, 0.28);
+
+      /* Semantic Feedback */
+      --color-danger: #8F291E;
+      --color-danger-tint: #FBF0EE;
+      --color-success: #1B4D3E;
+      --color-overlay: rgba(26, 25, 23, 0.56);
+      --color-lightbox-scrim: rgba(250, 247, 242, 0.94);
+      --color-shadow: rgba(26, 25, 23, 0.12);
+
+      /* Typography Tokens */
+      --font-display: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
+
+      /* Spacing & Layout */
+      --container-max: 1220px;
+      --gutter: clamp(16px, 3vw, 32px);
+      --section-gap: clamp(56px, 7vw, 96px);
+      --radius-sm: 4px;
+      --radius-md: 6px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+    }
+
     body {
-      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f8fafc;
-      color: var(--text-main);
-      line-height: 1.8;
-      overflow-x: hidden;
+      font-family: var(--font-body);
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      line-height: 1.85;
+      font-size: 15.5px;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Sticky Bar */
-    .top-nav {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    }
-    .top-nav-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand-identity {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: #0b1f3a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
-    }
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-    }
-    .brand-titles h1 {
-      font-size: 19px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #0f172a;
-    }
-    .brand-titles p {
-      font-size: 11.5px;
-      color: #64748b;
-      font-weight: 600;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-item {
-      padding: 8px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      color: #475569;
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: all 0.2s;
-    }
-    .nav-item:hover, .nav-item.active {
-      color: var(--primary);
-      background: #f0f9ff;
-    }
-    .cta-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff !important;
-      padding: 9px 20px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 13.5px;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
-    }
-
-    /* Hero Presentation */
-    .hero-section {
-      background: linear-gradient(135deg, #060e1d 0%, #0d1e3a 60%, #040914 100%);
-      color: #ffffff;
-      padding: 60px 24px 50px;
-      text-align: center;
-      position: relative;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(14, 165, 233, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #38bdf8;
-      font-size: 13.5px;
-      font-weight: 800;
-      padding: 6px 18px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-    }
-    .hero-title {
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1.35;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 40%, #bae6fd 75%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-subtitle {
-      font-size: 18px;
-      color: #94a3b8;
-      max-width: 860px;
-      margin: 0 auto 35px;
-      line-height: 1.7;
-    }
-    .hero-cover-preview {
-      max-width: 1100px;
-      margin: 0 auto;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.65), 0 0 35px rgba(14, 165, 233, 0.2);
-      border: 2px solid rgba(56, 189, 248, 0.35);
-    }
-    .hero-cover-preview img {
-      width: 100%;
+    img {
+      max-width: 100%;
+      height: auto;
       display: block;
     }
 
-    /* Stats Strip */
-    .stats-strip {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 24px 0;
-    }
-    .stats-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      text-align: center;
-    }
-    .stat-card {
-      padding: 10px;
-    }
-    .stat-number {
-      font-size: 26px;
-      font-weight: 900;
-      color: #2563eb;
-      line-height: 1.2;
-    }
-    .stat-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #475569;
-      margin-top: 4px;
+    a {
+      color: inherit;
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1300px;
-      margin: 0 auto;
-      padding: 60px 24px;
-    }
-    .section-head {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .section-tag {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 4px 14px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-    .section-title {
-      font-size: 30px;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.4;
-    }
-    .section-subtitle {
-      font-size: 16px;
-      color: #64748b;
-      margin-top: 8px;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-style: normal;
+      color: var(--color-ink);
+      overflow-wrap: anywhere;
+      min-width: 0;
     }
 
-    /* Product Grid */
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-bottom: 40px;
+    button, input, textarea {
+      font-family: var(--font-body);
     }
-    .product-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
     }
-    .product-thumb {
-      height: 170px;
-      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+
+    /* ================================================================
+       N6 EDITORIAL MASTHEAD
+       ================================================================ */
+    .masthead {
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-rule);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .masthead-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 58px;
-      border-bottom: 1px solid #f1f5f9;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--color-rule);
     }
-    .product-info {
-      padding: 22px;
-      flex: 1;
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--color-accent);
+      color: var(--color-paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mark-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-meta {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      min-width: 0;
     }
-    .product-tag {
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--color-ink);
+    }
+
+    .hero-lead .brand-name {
+      font-size: inherit;
+    }
+
+    .brand-tagline {
       font-size: 12px;
-      color: #0284c7;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .product-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 8px;
+      color: var(--color-muted);
       line-height: 1.4;
     }
-    .product-desc {
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-    .btn-quote {
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
+
+    .masthead-actions {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .edition-note {
+      font-size: 12.5px;
+      color: var(--color-muted);
+      padding-inline-end: 12px;
+      border-inline-end: 1px solid var(--color-rule);
+      white-space: nowrap;
+    }
+
+    .masthead-basket-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .masthead-basket-btn:hover {
+      background-color: var(--color-paper-2);
+      border-color: var(--color-ink);
+    }
+
+    .masthead-basket-count {
+      background-color: var(--color-accent-tint);
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      min-width: 22px;
+      height: 20px;
+      padding-inline: 5px;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .btn-primary {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: inherit;
-      transition: background 0.2s;
-    }
-    .btn-quote:hover {
-      background: #0369a1;
+      background-color: var(--color-accent);
+      color: var(--color-ink-inverse);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    /* Floating Basket Widget */
-    .floating-basket {
-      position: fixed;
-      bottom: 30px;
-      left: 30px;
-      background: #2563eb;
-      color: #ffffff;
-      padding: 14px 22px;
-      border-radius: 50px;
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .btn-outline:focus-visible,
+    .masthead-basket-btn:focus-visible,
+    .masthead-nav a:focus-visible,
+    .floating-basket:focus-visible,
+    .editorial-figure img:focus-visible,
+    .lightbox-close:focus-visible,
+    .modal-close:focus-visible,
+    .qty-btn:focus-visible,
+    .remove-btn:focus-visible,
+    .validity-btn:focus-visible,
+    .faq-summary:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: transparent;
+      color: var(--color-ink);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-paper-2);
+      border-color: var(--color-ink);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--color-surface);
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-accent);
+      color: var(--color-ink-inverse);
+    }
+
+    .masthead-nav-bar {
+      border-bottom: 2px solid var(--color-ink);
+      background-color: var(--color-paper);
+    }
+
+    .masthead-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
-      cursor: pointer;
-      z-index: 999;
-      transition: transform 0.2s;
+      gap: 28px;
+      padding-block: 11px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .floating-basket:hover { transform: scale(1.05); }
-    .basket-badge {
-      background: #ef4444;
-      color: #ffffff;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+
+    .masthead-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .masthead-nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-block: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .masthead-nav a:hover {
+      color: var(--color-ink);
+      border-bottom-color: var(--color-accent);
+    }
+
+    /* ================================================================
+       ASYMMETRIC EDITORIAL HERO
+       ================================================================ */
+    .hero {
+      padding-block: clamp(36px, 5vw, 68px) clamp(44px, 6vw, 76px);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: start;
+    }
+
+    .hero-copy {
       display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0;
+    }
+
+    .kicker::before {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--color-ink);
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--color-ink-2);
+      line-height: 1.9;
+      max-width: 58ch;
+    }
+
+    .hero-audiences {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-block: 16px;
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .audience-note {
+      min-width: 0;
+    }
+
+    .audience-note strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+      margin-bottom: 4px;
+    }
+
+    .audience-note p {
+      font-size: 13px;
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 12.5px;
+      color: var(--color-muted);
+      padding-top: 4px;
+    }
+
+    .hero-meta-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-line span::before {
+      content: '·';
+      color: var(--color-rule-strong);
+      font-weight: 900;
+    }
+
+    .hero-meta-line span:first-child::before {
+      display: none;
+    }
+
+    /* Editorial Figure Frame (Zero Fake Chrome) */
+    .editorial-figure {
+      background-color: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .editorial-figure img {
+      width: 100%;
+      border: 1px solid var(--color-rule);
+      border-radius: 2px;
+      background-color: var(--color-surface);
+      cursor: zoom-in;
+      transition: border-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .editorial-figure img:hover {
+      border-color: var(--color-accent);
+    }
+
+    .editorial-figure-paper {
+      background-color: var(--color-paper);
+    }
+
+    /* 3-Stage Editorial Workflow Band */
+    .workflow-band {
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-rule);
+      padding-block: clamp(24px, 3vw, 34px);
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .workflow-stage {
+      padding-inline: 22px;
+      border-inline-end: 1px solid var(--color-rule);
+      min-width: 0;
+    }
+
+    .workflow-stage:first-child {
+      padding-inline-start: 0;
+    }
+
+    .workflow-stage:last-child {
+      padding-inline-end: 0;
+      border-inline-end: none;
+    }
+
+    .workflow-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .workflow-step {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .workflow-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+      line-height: 1.45;
+    }
+
+    .workflow-desc {
+      font-size: 13px;
+      color: var(--color-muted);
+      line-height: 1.75;
+    }
+
+    .editorial-figure figcaption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      padding-inline: 2px;
+      font-size: 12.5px;
+      color: var(--color-muted);
+      line-height: 1.65;
+    }
+
+    .fig-index {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--color-accent);
+      font-weight: 800;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* ================================================================
+       SECTIONS, OVERSIZED NUMERALS & INVERTED EDITORIAL BAND
+       ================================================================ */
+    .band {
+      padding-block: var(--section-gap);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .band-tinted {
+      background-color: var(--color-paper-2);
+    }
+
+    .band-inverted {
+      background-color: var(--color-forest-deep);
+      color: var(--color-paper);
+      border-top: 2px solid var(--color-ink);
+      border-bottom: 2px solid var(--color-ink);
+    }
+
+    .band-inverted h2,
+    .band-inverted h3,
+    .band-inverted .section-title,
+    .band-inverted .spec-title {
+      color: var(--color-paper);
+    }
+
+    .band-inverted .section-rubric,
+    .band-inverted .spec-num,
+    .band-inverted .fig-index {
+      color: var(--color-ink-inv-muted);
+    }
+
+    .band-inverted .section-desc,
+    .band-inverted .spec-desc,
+    .band-inverted .pdf-download-note {
+      color: var(--color-ink-inv-muted);
+    }
+
+    .band-inverted .section-head {
+      border-bottom-color: var(--color-rule-inv-strong);
+    }
+
+    .band-inverted .section-numeral {
+      color: var(--color-numeral-inv);
+    }
+
+    .band-inverted .editorial-figure {
+      background-color: var(--color-forest-panel);
+      border-color: var(--color-rule-inv);
+    }
+
+    .band-inverted .editorial-figure img {
+      border-color: var(--color-rule-inv);
+    }
+
+    .band-inverted .editorial-figure img:hover {
+      border-color: var(--color-paper);
+    }
+
+    .band-inverted .editorial-figure figcaption {
+      color: var(--color-ink-inv-muted);
+    }
+
+    .band-inverted .pdf-download-bar {
+      border-top-color: var(--color-rule-inv);
+    }
+
+    .band-inverted .spec-ledger {
+      border-top-color: var(--color-rule-inv-strong);
+    }
+
+    .band-inverted .spec-ledger li {
+      border-bottom-color: var(--color-rule-inv);
+    }
+
+    .band-inverted .btn-primary {
+      background-color: var(--color-paper);
+      color: var(--color-forest-deep);
+      border-color: var(--color-paper);
+    }
+
+    .band-inverted .btn-primary:hover {
+      background-color: var(--color-paper-2);
+      border-color: var(--color-paper-2);
+    }
+
+    .band-inverted .btn-primary:focus-visible {
+      outline-color: var(--color-paper);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+      gap: 16px 40px;
+      align-items: end;
+      padding-bottom: 24px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .section-numeral {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 44px);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--color-numeral);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .section-heading-text {
+      min-width: 0;
+    }
+
+    .section-rubric {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--color-muted);
+      line-height: 1.85;
+      max-width: 58ch;
+    }
+
+    /* ================================================================
+       SECTION 01: INTERACTIVE STOREFRONT QUOTE SANDBOX
+       ================================================================ */
+    .sandbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: var(--color-ink-2);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .product-row {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+      transition: border-color 0.16s ease;
+    }
+
+    .product-row:hover {
+      border-color: var(--color-rule-strong);
+    }
+
+    .product-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .product-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .product-sku {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--color-muted);
+      direction: ltr;
+    }
+
+    .product-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 13.5px;
+      color: var(--color-muted);
+      line-height: 1.75;
+    }
+
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .product-unit {
+      font-size: 12.5px;
+      color: var(--color-muted);
+    }
+
+    /* Interactive Split Live Pricing Desk + Live Mini Proforma Sheet */
+    .pricing-sim-wrap {
+      margin-top: 44px;
+      padding-top: 38px;
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .sim-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-bottom: 22px;
+    }
+
+    .sim-head h3 {
+      font-size: clamp(19px, 2.1vw, 24px);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .sim-head p {
+      font-size: 13.5px;
+      color: var(--color-muted);
+      max-width: 60ch;
+      line-height: 1.75;
+    }
+
+    .sim-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sim-panel {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .sim-meta-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px 20px;
+      align-items: end;
+      padding: 16px 18px;
+      background-color: var(--color-paper);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .sim-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .sim-field-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-muted);
+    }
+
+    .sim-buyer-input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.16s ease;
+    }
+
+    .sim-buyer-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .validity-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--color-surface);
+    }
+
+    .validity-btn {
+      background-color: transparent;
+      color: var(--color-ink-2);
+      border: none;
+      border-inline-end: 1px solid var(--color-rule);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .validity-btn:last-child {
+      border-inline-end: none;
+    }
+
+    .validity-btn:hover {
+      background-color: var(--color-paper-2);
+    }
+
+    .validity-btn.is-active {
+      background-color: var(--color-accent);
+      color: var(--color-ink-inverse);
+    }
+
+    .sim-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .sim-table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .sim-table th {
+      text-align: right;
+      background-color: var(--color-paper);
+      color: var(--color-muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid var(--color-rule-strong);
+      white-space: nowrap;
+    }
+
+    .sim-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--color-rule);
+      vertical-align: top;
+    }
+
+    .sim-item-name {
+      font-weight: 700;
+      color: var(--color-ink);
+      padding-top: 16px;
+    }
+
+    .sim-qty-cell {
+      padding-top: 16px;
+      white-space: nowrap;
+    }
+
+    .sim-input-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sim-input {
+      width: 100%;
+      max-width: 145px;
+      padding: 7px 10px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: right;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .sim-input-sm {
+      max-width: 72px;
+    }
+
+    .sim-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      background-color: var(--color-surface);
+    }
+
+    .sim-price-hint {
+      font-size: 11.5px;
+      color: var(--color-muted);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .sim-row-total {
+      font-weight: 800;
+      color: var(--color-ink);
+      white-space: nowrap;
+      padding-top: 16px;
+    }
+
+    .sim-controls-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      padding: 16px 18px;
+      background-color: var(--color-paper);
+    }
+
+    .sim-control-row {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 13.5px;
+      color: var(--color-ink-2);
+    }
+
+    .sim-control-row label {
+      font-weight: 700;
+      padding-top: 6px;
+    }
+
+    .sim-vat-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--color-ink);
+      padding-top: 6px;
+    }
+
+    .sim-vat-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--color-accent);
+      cursor: pointer;
+    }
+
+    /* Live Mini Proforma Paper Sheet */
+    .proforma-sheet {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule-strong);
+      border-top: 3px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      min-width: 0;
+    }
+
+    .proforma-sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--color-ink);
+      margin-bottom: 14px;
+    }
+
+    .proforma-sheet-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--color-ink);
+      line-height: 1.35;
+    }
+
+    .proforma-sheet-sub {
+      font-size: 12px;
+      color: var(--color-muted);
+      margin-top: 2px;
+    }
+
+    .proforma-sheet-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--color-accent);
+      background-color: var(--color-accent-tint);
+      border: 1px solid var(--color-accent);
+      border-radius: 2px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .proforma-meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 14px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--color-rule);
+      font-size: 12.5px;
+    }
+
+    .proforma-meta-label {
+      color: var(--color-muted);
+      margin-inline-end: 4px;
+    }
+
+    .proforma-meta-val {
+      font-weight: 800;
+      color: var(--color-ink);
+    }
+
+    .proforma-items {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    .proforma-items li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-block: 7px;
+      border-bottom: 1px dashed var(--color-rule);
+      font-size: 12.5px;
+    }
+
+    .proforma-item-info {
+      min-width: 0;
+    }
+
+    .proforma-item-title {
+      display: block;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.45;
+    }
+
+    .proforma-item-calc {
+      display: block;
+      font-size: 11.5px;
+      color: var(--color-muted);
+    }
+
+    .proforma-item-net {
+      font-weight: 800;
+      color: var(--color-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sim-ledger {
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .sim-ledger-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 8px;
+      border-bottom: 1px solid var(--color-rule);
+      font-size: 13px;
+      color: var(--color-ink-2);
+    }
+
+    .sim-ledger-row strong {
+      color: var(--color-ink);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sim-ledger-grand {
+      border-bottom: 2px solid var(--color-ink);
+      padding-block: 11px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--color-ink);
+    }
+
+    .sim-ledger-grand strong {
+      color: var(--color-accent);
+      font-size: 16.5px;
+      font-weight: 900;
+    }
+
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ================================================================
+       WHO IS IT FOR (2-COLUMN EDITORIAL LEDGER)
+       ================================================================ */
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 40px;
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .usecase-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 12px;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--color-rule);
+      min-width: 0;
+    }
+
+    .usecase-num {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--color-accent);
+      padding-top: 2px;
+    }
+
+    .usecase-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .usecase-desc {
+      font-size: 13.5px;
+      color: var(--color-muted);
+      line-height: 1.75;
+    }
+
+    /* ================================================================
+       COMPREHENSIVE FEATURE INDEX (4-GROUP HAIRLINE LEDGER)
+       ================================================================ */
+    .feature-index-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+    }
+
+    .feature-group {
+      border-top: 2px solid var(--color-ink);
+      padding-top: 18px;
+      min-width: 0;
+    }
+
+    .feature-group-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .feature-group-num {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .feature-group-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--color-ink);
+      line-height: 1.45;
+    }
+
+    /* ================================================================
+       PACKAGE CONTENTS & TECHNICAL SPEC SHEET
+       ================================================================ */
+    .spec-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+      margin-bottom: 40px;
+    }
+
+    .spec-sheet-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      min-width: 0;
+    }
+
+    .spec-sheet-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--color-ink);
+      padding-bottom: 12px;
+      margin-bottom: 6px;
+      border-bottom: 1.5px solid var(--color-ink);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--color-rule);
+      vertical-align: top;
+      text-align: right;
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .spec-table th {
+      width: 38%;
+      font-weight: 800;
+      color: var(--color-ink);
+      padding-inline-end: 12px;
+    }
+
+    .spec-table td {
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    .spec-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--color-accent);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ================================================================
+       SECTION 02 & 03: REAL SCREENSHOTS & ADMIN DESK WALKTHROUGH
+       ================================================================ */
+    .split-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .split-feature-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 28px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    .editorial-note {
+      padding-top: 8px;
+      min-width: 0;
+    }
+
+    .editorial-note h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .editorial-note p {
+      font-size: 14px;
+      color: var(--color-ink-2);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--color-muted);
+    }
+
+    .check-list li {
+      padding-inline-start: 18px;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    .check-list li::before {
+      content: '—';
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .shots-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .lead-shot {
+      margin-bottom: 24px;
+    }
+
+    /* ================================================================
+       SECTION 04: PROFORMA PDF OUTPUT
+       ================================================================ */
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .pdf-download-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .pdf-download-note {
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+
+    .mt-0 {
+      margin-top: 0;
+    }
+
+    .input-phone {
+      direction: ltr;
+      text-align: right;
+    }
+
+    .spec-ledger {
+      list-style: none;
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .spec-ledger li {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 14px;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .spec-num {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--color-accent);
+      padding-top: 2px;
+    }
+
+    .spec-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+      margin-bottom: 4px;
+    }
+
+    .spec-desc {
+      font-size: 13.5px;
+      color: var(--color-muted);
+      line-height: 1.8;
+    }
+
+    /* ================================================================
+       SECTION 05: MESSENGERS & ANDROID COMPANION APP
+       ================================================================ */
+    .subsection-divider {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .mobile-shots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .mobile-plate {
+      background-color: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-plate-frame {
+      background-color: var(--color-paper);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+    }
+
+    .mobile-plate-frame img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--color-rule);
+      border-radius: 2px;
+    }
+
+    .mobile-plate figcaption {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding-top: 10px;
+      padding-inline: 2px;
+      border-top: 1px solid var(--color-rule);
+      text-align: right;
+    }
+
+    .mobile-plate-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .mobile-plate-num {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .mobile-plate-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+      line-height: 1.45;
+    }
+
+    .mobile-plate-desc {
+      font-size: 12.5px;
+      color: var(--color-muted);
+      line-height: 1.65;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* ================================================================
+       SECTION 06: REQUIREMENTS & FAQ
+       ================================================================ */
+    .req-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--color-rule-strong);
+      border-bottom: 1px solid var(--color-rule-strong);
+      margin-bottom: 36px;
+      background-color: var(--color-surface);
+    }
+
+    .req-cell {
+      padding: 20px 22px;
+      border-inline-end: 1px solid var(--color-rule);
+      min-width: 0;
+    }
+
+    .req-cell:last-child {
+      border-inline-end: none;
+    }
+
+    .req-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .req-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-ink);
+      line-height: 1.7;
+    }
+
+    /* Interactive Native <details> Editorial FAQ Accordion */
+    .faq-list {
+      border-top: 1.5px solid var(--color-ink);
+    }
+
+    .faq-accordion {
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 20px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--color-ink);
+      line-height: 1.55;
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-summary:hover {
+      color: var(--color-accent);
+    }
+
+    .faq-indicator {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--color-accent);
+      background-color: var(--color-surface);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .faq-indicator::before {
+      content: '+';
+    }
+
+    .faq-accordion[open] .faq-indicator {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-ink-inverse);
+    }
+
+    .faq-accordion[open] .faq-indicator::before {
+      content: '−';
+    }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--color-muted);
+      line-height: 1.9;
+      padding-bottom: 22px;
+      padding-inline-end: 44px;
+      max-width: 78ch;
+    }
+
+    /* ================================================================
+       PRE-FOOTER EDITORIAL CONVERSION BAND
+       ================================================================ */
+    .prefooter-band {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-rule-strong);
+      padding-block: clamp(42px, 5.5vw, 64px);
+    }
+
+    .prefooter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      gap: 24px 40px;
+      align-items: center;
+    }
+
+    .prefooter-title {
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--color-ink);
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prefooter-desc {
+      font-size: 14.5px;
+      color: var(--color-muted);
+      max-width: 60ch;
+      line-height: 1.85;
+    }
+
+    .prefooter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ================================================================
+       Ft4 EDITORIAL COLOPHON FOOTER
+       ================================================================ */
+    .colophon {
+      background-color: var(--color-paper-2);
+      border-top: 2px solid var(--color-ink);
+      padding-block: 44px 84px;
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 28px 48px;
+      align-items: start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--color-rule-strong);
+    }
+
+    .colophon-brand {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .colophon-desc {
+      font-size: 13.5px;
+      color: var(--color-muted);
+      max-width: 56ch;
+      line-height: 1.85;
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .colophon-links a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--color-ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-rule-strong);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .colophon-links a:hover {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .colophon-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 12.5px;
+      color: var(--color-muted);
+    }
+
+    /* ================================================================
+       FLOATING QUOTE BASKET, LIGHTBOX, MODAL & TOAST
+       ================================================================ */
+    .floating-basket {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      border: 1.5px solid var(--color-ink);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 950;
+      box-shadow: 0 10px 26px var(--color-shadow);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .floating-basket.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .floating-basket:hover {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-ink-inverse);
+    }
+
+    .basket-badge {
+      background-color: var(--color-accent);
+      color: var(--color-ink-inverse);
+      min-width: 24px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: 2px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
       font-weight: 900;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    /* Modal */
+    .floating-basket:hover .basket-badge {
+      background-color: var(--color-paper);
+      color: var(--color-accent);
+    }
+
+    /* Warm Paper Editorial Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--color-lightbox-scrim);
+      z-index: 2500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3vw, 32px);
+    }
+
+    .lightbox-overlay.is-open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      box-shadow: 0 20px 48px var(--color-shadow);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .lightbox-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--color-ink-2);
+      line-height: 1.5;
+    }
+
+    .lightbox-close {
+      background-color: var(--color-paper-2);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      color: var(--color-ink);
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--color-paper-3);
+      border-color: var(--color-ink);
+    }
+
+    .lightbox-img-wrap {
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: 2px;
+      padding: 10px;
+      max-height: calc(92vh - 96px);
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: calc(92vh - 120px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid var(--color-rule);
+      background-color: var(--color-surface);
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(8px);
+      background-color: var(--color-overlay);
       z-index: 2000;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
     .modal-card {
-      background: #ffffff;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-md);
       width: 100%;
-      max-width: 620px;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      max-width: 600px;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
-      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: 0 20px 48px var(--color-shadow);
     }
+
     .modal-head {
-      background: #0b1f3a;
-      color: #ffffff;
-      padding: 20px 24px;
+      background-color: var(--color-paper-2);
+      border-bottom: 1px solid var(--color-rule-strong);
+      padding: 16px 22px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
+
+    .modal-head h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
     .modal-close {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 24px;
+      background: transparent;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      color: var(--color-ink);
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
+      line-height: 1;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+
+    .modal-close:hover {
+      background-color: var(--color-paper-3);
+    }
+
     .modal-body {
-      padding: 24px;
+      padding: 22px;
       overflow-y: auto;
       flex: 1;
     }
+
     .modal-items-table {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 20px;
       font-size: 13.5px;
     }
-    .modal-items-table th, .modal-items-table td {
-      padding: 10px;
-      border-bottom: 1px solid #e2e8f0;
+
+    .modal-items-table th {
       text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-muted);
+      padding: 8px 6px;
+      border-bottom: 1.5px solid var(--color-rule-strong);
     }
+
+    .modal-items-table td {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--color-rule);
+      vertical-align: middle;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px 6px;
+      background-color: var(--color-paper);
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-ink);
+      font-size: 15px;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-danger);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .empty-basket-msg {
+      padding: 16px;
+      text-align: center;
+      color: var(--color-muted);
+      background-color: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      font-size: 13.5px;
+    }
+
     .form-group {
       margin-bottom: 14px;
     }
+
     .form-group label {
       display: block;
       font-size: 13px;
       font-weight: 700;
+      color: var(--color-ink-2);
       margin-bottom: 6px;
-      color: #334155;
-    }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-    }
-    .btn-submit-quote {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      border: none;
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 15.5px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
-      font-family: inherit;
     }
 
-    /* Toast */
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-size: 14px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      background-color: var(--color-surface);
+    }
+
+    .form-error {
+      display: none;
+      background-color: var(--color-danger-tint);
+      border: 1px solid var(--color-danger);
+      color: var(--color-danger);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .btn-submit-quote {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 14.5px;
+    }
+
     .wsq-toast {
       position: fixed;
-      bottom: 96px;
+      bottom: 84px;
       left: 50%;
-      transform: translate(-50%, 16px);
+      transform: translate(-50%, 12px);
       max-width: min(92vw, 520px);
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 14px 22px;
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
-      font-size: 14px;
+      background-color: var(--color-ink);
+      color: var(--color-ink-inverse);
+      border: 1px solid var(--color-rule-strong);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
       font-weight: 700;
       line-height: 1.7;
       text-align: center;
@@ -451,631 +2154,1163 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 3000;
     }
+
     .wsq-toast.is-visible {
       opacity: 1;
       transform: translate(-50%, 0);
     }
-    .wsq-toast.is-success { background: #065f46; }
-    .wsq-toast.is-error { background: #991b1b; }
 
-    /* Admin Desk Showcase */
-    .admin-showcase-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-    }
-    .admin-head-bar {
-      background: #ffffff;
-      border-bottom: 2px solid #e2e8f0;
-      border-top: 4px solid #2563eb;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .admin-brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .admin-chips {
-      display: flex;
-      gap: 8px;
-    }
-    .chip {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 6px;
-    }
-    .table-responsive {
-      overflow-x: auto;
-    }
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      text-align: right;
-    }
-    .admin-table th {
-      background: #f8fafc;
-      padding: 12px 18px;
-      color: #475569;
-      font-weight: 800;
-      border-bottom: 1.5px solid #cbd5e1;
-    }
-    .admin-table td {
-      padding: 14px 18px;
-      border-bottom: 1px solid #e2e8f0;
-      color: #334155;
-    }
-    .status-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-    .status-invoiced { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .status-link { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-    .status-pending { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-
-    /* PDF Section Grid */
-    .pdf-section-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 30px;
-      align-items: center;
-    }
-    .pdf-preview-box {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-      border: 2px solid #e2e8f0;
-      overflow: hidden;
-    }
-    .pdf-preview-box img {
-      width: 100%;
-      display: block;
-    }
-    .features-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .f-item {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-    .f-icon {
-      font-size: 24px;
-      flex-shrink: 0;
-    }
-    .f-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .f-desc {
-      font-size: 13px;
-      color: #64748b;
-      line-height: 1.6;
+    .wsq-toast.is-success {
+      background-color: var(--color-success);
+      border-color: var(--color-success);
     }
 
-    /* Messengers & Mobile Grid */
-    .feature-twins {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .twin-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 30px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .twin-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .twin-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-    }
-    .twin-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .twin-sub {
-      font-size: 12.5px;
-      color: #64748b;
-    }
-    .twin-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-      color: #475569;
+    .wsq-toast.is-error {
+      background-color: var(--color-danger);
+      border-color: var(--color-danger);
     }
 
-    /* FAQ */
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .faq-item {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .faq-q {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-    .faq-a {
-      font-size: 13px;
-      color: #64748b;
-      line-height: 1.7;
+    /* ================================================================
+       RESPONSIVE BREAKPOINTS (768px / 414px / 375px / 320px)
+       ================================================================ */
+    @media (max-width: 1040px) {
+      .sim-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
-    /* Footer */
-    footer {
-      background: #0b1f3a;
-      color: #ffffff;
-      padding: 50px 24px;
-      text-align: center;
+    @media (max-width: 960px) {
+      .hero-grid,
+      .section-head,
+      .split-feature,
+      .split-feature-rev,
+      .pdf-grid,
+      .colophon-grid,
+      .prefooter-grid,
+      .spec-sheet-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .mobile-shots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .req-strip,
+      .workflow-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .req-cell,
+      .workflow-stage {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--color-rule);
+      }
+
+      .workflow-stage {
+        padding-inline: 0;
+        padding-block: 14px;
+      }
+
+      .workflow-stage:first-child {
+        padding-top: 0;
+      }
+
+      .workflow-stage:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .req-cell:last-child {
+        border-bottom: none;
+      }
+
+      .edition-note {
+        display: none;
+      }
     }
-    footer a {
-      color: #38bdf8;
-      text-decoration: none;
+
+    @media (max-width: 720px) {
+      .catalog-grid,
+      .shots-pair,
+      .hero-audiences,
+      .usecase-grid,
+      .feature-index-grid,
+      .sim-meta-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-title-group {
+        gap: 12px;
+      }
+
+      .faq-a {
+        padding-inline-end: 0;
+      }
+
+      .brand-tagline {
+        display: none;
+      }
+
+      .masthead-top {
+        padding-block: 10px;
+        gap: 10px;
+      }
+
+      .masthead-actions {
+        gap: 8px;
+      }
+
+      .masthead-nav {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 6px 14px;
+        padding-block: 8px;
+      }
+
+      .masthead-nav a {
+        font-size: 12px;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .masthead-basket-btn {
+        padding: 7px 11px;
+        font-size: 12.5px;
+      }
+
+      .floating-basket {
+        bottom: 16px;
+        left: 16px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-name {
+        font-size: 16.5px;
+      }
+
+      .masthead-basket-btn,
+      .masthead-actions .btn-primary {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .mobile-shots-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .editorial-figure figcaption {
+        flex-direction: column;
+        gap: 4px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Sticky Navigation -->
-  <header class="top-nav">
-    <div class="top-nav-inner">
-      <a href="#hero" class="brand-identity">
-        <div class="brand-logo">
-          <img src="docs/brand-emblem.png" alt="نرخنگار">
-        </div>
-        <div class="brand-titles">
-          <h1>نرخنگار</h1>
-          <p>افزونه استعلام قیمت و پیش‌فاکتور رسمی ووکامرس</p>
-        </div>
+  <!-- N6 Editorial Masthead -->
+  <header class="masthead">
+    <div class="wrap masthead-top">
+      <a href="#hero" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-mark-svg" viewBox="0 0 38 38" width="38" height="38" fill="none">
+            <rect x="7.5" y="6.5" width="23" height="25" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="12" y1="12.5" x2="26" y2="12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <line x1="17" y1="17.5" x2="26" y2="17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            <line x1="17" y1="22" x2="26" y2="22" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            <path d="M12.5 17.5L14.5 19.75L12.5 22L10.5 19.75Z" fill="currentColor"/>
+            <line x1="12" y1="26.5" x2="21.5" y2="26.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <circle cx="25" cy="26.5" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-name">نرخنگار</span>
+          <span class="brand-tagline">افزونه استعلام قیمت و پیش‌فاکتور PDF ووکامرس</span>
+        </span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#store-demo" class="nav-item">تست سبد استعلام</a>
-        <a href="#admin-demo" class="nav-item">پیشخوان مدیریت</a>
-        <a href="#pdf-demo" class="nav-item">پیش‌فاکتور PDF</a>
-        <a href="#automation" class="nav-item">بله و ایتا</a>
-        <a href="#mobile" class="nav-item">اپلیکیشن اندروید</a>
-        <a href="#faq" class="nav-item">سوالات متداول</a>
+      <div class="masthead-actions">
+        <span class="edition-note tabular">پیش‌نمایش زنده · نسخه ۱.۰.۰</span>
+        <button type="button" class="masthead-basket-btn" onclick="openModal()" aria-label="باز کردن سبد استعلام قیمت">
+          <span>سبد استعلام</span>
+          <span class="masthead-basket-count tabular" id="masthead-basket-count">۲</span>
+        </button>
+        <a href="https://www.rtl-theme.com/" class="btn-primary" target="_blank" rel="noopener noreferrer">خرید از راست‌چین</a>
+      </div>
+    </div>
+
+    <div class="masthead-nav-bar">
+      <nav class="wrap masthead-nav" aria-label="بخش‌های پیش‌نمایش">
+        <a href="#store-demo">آزمایش زنده</a>
+        <a href="#features">امکانات</a>
+        <a href="#pdf-demo">پیش‌فاکتور PDF</a>
+        <a href="#automation">بله، ایتا و موبایل</a>
+        <a href="#faq">پرسش‌ها</a>
       </nav>
-
-      <a href="https://www.rtl-theme.com/" class="cta-btn" target="_blank">
-        <span>خرید و دانلود از راست‌چین</span>
-        <span>←</span>
-      </a>
     </div>
   </header>
 
-  <!-- Hero Section with Official Cover Preview -->
-  <section class="hero-section" id="hero">
-    <div class="hero-badge">
-      <span>نسخه ۱.۰.۰ • ارائه شده در راست‌چین</span>
-    </div>
-    <h1 class="hero-title">ثبت استعلام قیمت و صدور پیش‌فاکتور PDF استاندارد در ووکامرس</h1>
-    <p class="hero-subtitle">
-      مناسب فروشگاه‌های عمده‌فروشی و کالاهای با قیمت روز • ارسال خودکار پیش‌فاکتور در بله و ایتا • همراه با اپلیکیشن اندروید و لایسنس رسمی راست‌چین
-    </p>
+  <main>
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">افزونه ووکامرس برای فروشگاه‌های کوچک، سفارشی و عمده‌فروشی</span>
+          <h1 class="hero-title">ثبت استعلام قیمت و صدور پیش‌فاکتور PDF در ووکامرس</h1>
+          <p class="hero-lead">
+            هر زمان قیمت کالا به نوسان روز بازار، متراژ سفارشی یا حجم خرید وابسته باشد، سبد خرید معمولی ووکامرس پاسخ‌گو نیست.
+            <span class="brand-name">نرخنگار</span>
+            مشتری را به سبد استعلام هدایت می‌کند، درخواست را در پیشخوان وردپرس یا اپلیکیشن اندروید به دست شما می‌رساند و خروجی پیش‌فاکتور ۱۱ ستونی PDF را مستقیم در بله و ایتا ارسال می‌کند.
+          </p>
 
-    <div class="hero-cover-preview">
-      <img src="docs/marketplace-cover-2100x1040.jpg" alt="کاور رسمی نرخنگار در راست‌چین">
-    </div>
-  </section>
-
-  <!-- Key Stats Strip -->
-  <section class="stats-strip">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-number">قالب ۱۱ ستونی</div>
-        <div class="stat-label">پیش‌فاکتور استاندارد A4 با مهر و امضا</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">بله و ایتا</div>
-        <div class="stat-label">ارسال مستقیم پیش‌فاکتور و اعلان‌ها</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">سازگار با HPOS</div>
-        <div class="stat-label">پشتیبانی از جدول سفارش‌های جدید ووکامرس</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">کتابخانه داخلی mPDF</div>
-        <div class="stat-label">تولید PDF فارسی بدون ابزار جانبی روی هاست</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 1: Storefront Interactive Demo -->
-  <section class="container" id="store-demo">
-    <div class="section-head">
-      <span class="section-tag">بخش اول: نمای فروشگاه</span>
-      <h2 class="section-title">تست زنده سبد استعلام قیمت</h2>
-      <p class="section-subtitle">روی دکمه «افزودن به سبد استعلام قیمت» کالاهای زیر کلیک کنید تا به سبد شناور اضافه شوند و روند ثبت درخواست را امتحان کنید:</p>
-    </div>
-
-    <!-- Product Grid -->
-    <div class="catalog-grid">
-      <div class="product-card">
-        <div class="product-thumb" style="font-size:16px;font-weight:900;color:#135e96;letter-spacing:0.5px;">IPE-14 • میلگرد و مقاطع</div>
-        <div class="product-info">
-          <div>
-            <span class="product-tag">آهن‌آلات • قیمت روز کارخانه</span>
-            <h3 class="product-name">میلگرد ۱۴ آجدار ذوب‌آهن (شاخه ۱۲ متری)</h3>
-            <p class="product-desc">فروش به صورت بندیل و شاخه‌ای با قیمت روز بازار و صدور پیش‌فاکتور رسمی دارایی.</p>
+          <div class="hero-audiences">
+            <div class="audience-note">
+              <strong>فروشگاه‌های کوچک و کالاهای قیمت‌روز یا سفارشی</strong>
+              <p>مناسب دکوراسیون، چاپ، تجهیزات تخصصی و محصولاتی که نرخ آن‌ها پیش از بررسی سفارش ثابت نیست.</p>
+            </div>
+            <div class="audience-note">
+              <strong>فروشگاه‌های عمده، پروژه‌ای و شرکتی (B2B)</strong>
+              <p>دریافت سبد چندقلمی خریداران سازمانی، قیمت‌گذاری تفکیکی، تعیین مهلت اعتبار و صدور پیش‌فاکتور رسمی A4.</p>
+            </div>
           </div>
-          <button class="btn-quote" onclick="addToQuote('میلگرد ۱۴ آجدار ذوب‌آهن', 50)">
-            <span>+ افزودن به سبد استعلام قیمت</span>
-          </button>
-        </div>
-      </div>
 
-      <div class="product-card">
-        <div class="product-thumb" style="font-size:16px;font-weight:900;color:#0284c7;letter-spacing:0.5px;">SCH-40 • لوله‌های صنعتی</div>
-        <div class="product-info">
-          <div>
-            <span class="product-tag">تجهیزات صنعتی • فروش عمده</span>
-            <h3 class="product-name">لوله مانیسمان رده ۴۰ بدون درز (۶ اینچ)</h3>
-            <p class="product-desc">تامین سفارش‌های پروژه‌ای و شرکتی همراه با پیش‌فاکتور رسمی و مشخصات ثبتی.</p>
+          <div class="hero-actions">
+            <a href="#store-demo" class="btn-primary">آزمایش سبد استعلام زنده</a>
+            <a href="docs/quote-preview.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">مشاهده نمونه PDF</a>
           </div>
-          <button class="btn-quote" onclick="addToQuote('لوله مانیسمان رده ۴۰ (۶ اینچ)', 12)">
-            <span>+ افزودن به سبد استعلام قیمت</span>
-          </button>
-        </div>
-      </div>
 
-      <div class="product-card">
-        <div class="product-thumb" style="font-size:16px;font-weight:900;color:#059669;letter-spacing:0.5px;">TYPE-2 • مصالح ساختمانی</div>
-        <div class="product-info">
-          <div>
-            <span class="product-tag">مصالح ساختمانی • فاکتور رسمی</span>
-            <h3 class="product-name">سیمان پرتلند تیپ ۲ (حواله کارخانه)</h3>
-            <p class="product-desc">حداقل سفارش ۲۵ تن با احتساب مالیات بر ارزش افزوده و کرایه حمل تا محل پروژه.</p>
-          </div>
-          <button class="btn-quote" onclick="addToQuote('سیمان تیپ ۲ (حواله کارخانه)', 25)">
-            <span>+ افزودن به سبد استعلام قیمت</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <div class="product-thumb" style="font-size:16px;font-weight:900;color:#d97706;letter-spacing:0.5px;">11KW • تجهیزات برقی</div>
-        <div class="product-info">
-          <div>
-            <span class="product-tag">قطعات صنعتی • خرید شرکتی</span>
-            <h3 class="product-name">الکتروموتور ۱۱ کیلووات ۳ فاز موتوژن</h3>
-            <p class="product-desc">همراه با ۱۸ ماه گارانتی، کد اقتصادی و شناسه ملی فروشنده برای ثبت در سامانه مودیان.</p>
-          </div>
-          <button class="btn-quote" onclick="addToQuote('الکتروموتور ۱۱ کیلووات موتوژن', 4)">
-            <span>+ افزودن به سبد استعلام قیمت</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Real Storefront Screenshots Showcase -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px;">
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);">
-        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">نمای دکمه استعلام قیمت در صفحه محصول</h3>
-        <img src="docs/shots/frontend-quote-button.png" alt="دکمه افزودن به استعلام قیمت در فروشگاه" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);">
-        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">سبد استعلام شناور و فرم ثبت مشخصات خریدار</h3>
-        <img src="docs/shots/floating-quote-drawer.png" alt="سبد شناور و فرم ثبت استعلام قیمت" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);">
-        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">اعتبارسنجی شماره موبایل و جلوگیری از استعلام ناقص</h3>
-        <img src="docs/shots/validation-errors.png" alt="اعتبارسنجی شماره موبایل خریدار" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 2: Admin Desk Showcase -->
-  <section class="container" id="admin-demo" style="padding-top: 0;">
-    <div class="section-head">
-      <span class="section-tag">بخش دوم: پنل مدیریت</span>
-      <h2 class="section-title">میزکار مدیریت و قیمت‌گذاری در پیشخوان وردپرس</h2>
-      <p class="section-subtitle">نمای داشبورد آماری و بخش قیمت‌گذاری اقلام در صفحه سفارش ووکامرس:</p>
-    </div>
-
-    <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); margin-bottom: 24px;">
-      <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">داشبورد استعلام‌ها و نمودار ۱۴ روز اخیر</h3>
-      <img src="docs/shots/admin-dashboard.png" alt="پیشخوان مدیریت استعلام‌ها و قیمت‌گذاری تفکیکی اقلام در ووکامرس" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);">
-        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">باکس قیمت‌گذاری اقلام و تعیین مهلت اعتبار</h3>
-        <img src="docs/shots/quote-pricing.png" alt="قیمت‌گذاری تفکیکی اقلام و ارسال پیش‌فاکتور" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);">
-        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">لیست استعلام‌های ثبت‌شده در سفارش‌های ووکامرس</h3>
-        <img src="docs/shots/quote-list.png" alt="فهرست استعلام‌های دریافتی در ووکامرس" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);">
-        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">تب اتصال اپلیکیشن همراه و بارکد QR اختصاصی</h3>
-        <img src="docs/shots/admin-app-tab-live.png" alt="اتصال اپلیکیشن همراه با اسکن بارکد QR" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Proforma PDF Showcase -->
-  <section class="container" id="pdf-demo">
-    <div class="section-head">
-      <span class="section-tag">بخش سوم: خروجی PDF</span>
-      <h2 class="section-title">پیش‌فاکتور PDF استاندارد با جدول ۱۱ ستونی</h2>
-      <p class="section-subtitle">خروجی PDF با فونت فارسی وزیرمتن، مشخصات ثبتی خریدار و فروشنده، اطلاعات بانکی، مهر و بارکد پرداخت:</p>
-    </div>
-
-    <div class="pdf-section-grid">
-      <div class="pdf-preview-box"><div style="margin-top: 18px; text-align: center;"><a href="docs/quote-preview.pdf" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #0284c7; color: #ffffff; padding: 10px 20px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 14px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);"><span>دانلود و مشاهده نمونه پیش‌فاکتور (PDF)</span></a></div>
-        <img src="docs/pdf-final-70.png" alt="نمونه پیش‌فاکتور PDF استاندارد">
-      </div>
-
-      <div class="features-list">
-        <div class="f-item">
-          <div class="f-icon" style="width:32px;height:32px;border-radius:50%;background:#e0f2fe;color:#0369a1;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;">۱</div>
-          <div>
-            <div class="f-title">جدول استاندارد ۱۱ ستونی</div>
-            <div class="f-desc">شامل مشخصات ثبتی فروشنده و خریدار (شناسه ملی، کد اقتصادی، شماره ثبت، کد پستی و نشانی) به همراه ۱۱ ستون محاسباتی.</div>
+          <div class="hero-meta-line tabular">
+            <span>قالب ۱۱ ستونی A4 با فونت وزیرمتن</span>
+            <span>اتصال مستقیم به بله و ایتا</span>
+            <span>سازگار با HPOS</span>
+            <span>لایسنس رسمی راست‌چین</span>
           </div>
         </div>
 
-        <div class="f-item">
-          <div class="f-icon" style="width:32px;height:32px;border-radius:50%;background:#e0f2fe;color:#0369a1;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;">۲</div>
-          <div>
-            <div class="f-title">فونت فارسی وزیرمتن (Vazirmatn)</div>
-            <div class="f-desc">نمایش خوانا و مرتب متن‌ها و اعداد فارسی، مناسب چاپ در ابعاد A4 و ارسال در پیام‌رسان‌ها.</div>
+        <figure class="editorial-figure">
+          <img src="docs/shots/admin-dashboard.png" alt="پیشخوان مدیریت استعلام‌های نرخنگار در وردپرس">
+          <figcaption>
+            <span>پیشخوان مدیریت استعلام‌ها، وضعیت درخواست‌ها و نمودار ۱۴ روز اخیر در وردپرس (برای بزرگ‌نمایی کلیک کنید)</span>
+            <span class="fig-index tabular">تصویر ۰۱</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3-Stage Editorial Workflow Band -->
+    <section class="workflow-band" aria-label="گردش کار سه‌مرحله‌ای نرخنگار">
+      <div class="wrap">
+        <div class="workflow-grid">
+          <div class="workflow-stage">
+            <div class="workflow-head">
+              <span class="workflow-step tabular">۰۱</span>
+              <h2 class="workflow-title">ثبت درخواست توسط مشتری</h2>
+            </div>
+            <p class="workflow-desc">خریدار کالاهای سفارشی، قیمت‌روز یا عمده را در سبد استعلام فروشگاه انتخاب و بدون نیاز به قیمت ثابت ثبت می‌کند.</p>
+          </div>
+
+          <div class="workflow-stage">
+            <div class="workflow-head">
+              <span class="workflow-step tabular">۰۲</span>
+              <h2 class="workflow-title">قیمت‌گذاری در وردپرس یا موبایل</h2>
+            </div>
+            <p class="workflow-desc">مدیر فروشگاه قیمت واحد، تخفیف و مهلت اعتبار را از پیشخوان وردپرس یا اپلیکیشن اندروید همراه ثبت می‌کند.</p>
+          </div>
+
+          <div class="workflow-stage">
+            <div class="workflow-head">
+              <span class="workflow-step tabular">۰۳</span>
+              <h2 class="workflow-title">ارسال پیش‌فاکتور PDF در بله و ایتا</h2>
+            </div>
+            <p class="workflow-desc">پیش‌فاکتور ۱۱ ستونی A4 با فونت وزیرمتن و لینک پرداخت آنلاین تولید شده و مستقیم برای خریدار ارسال می‌شود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Interactive Storefront Quote Sandbox -->
+    <section class="band band-tinted" id="store-demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۱</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">آزمایش تعاملی در مرورگر</span>
+              <h2 class="section-title">سبد استعلام قیمت را همین‌جا امتحان کنید</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            کالاهای نمونه زیر ترکیبی از سفارش‌های فروشگاه‌های کوچک (سفارشی و قیمت‌روز) و اقلام عمده‌فروشی هستند. روی افزودن کلیک کنید و سپس سبد استعلام شناور پایین صفحه را باز کنید.
+          </p>
+        </div>
+
+        <div class="sandbox-bar">
+          <span>تغییرات سبد به‌صورت زنده در دکمه «سبد استعلام» نوار بالا و دکمه شناور ثبت می‌شود؛ می‌توانید تعداد را کم و زیاد کنید و اعتبارسنجی موبایل را بسنجید.</span>
+          <button type="button" class="btn-secondary" onclick="openModal()">باز کردن سبد استعلام</button>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="product-row">
+            <div>
+              <div class="product-top">
+                <span class="product-cat">فروشگاه کوچک · کالای سفارشی</span>
+                <span class="product-sku">CUSTOM-CAB</span>
+              </div>
+              <h3 class="product-name">کابینت آشپزخانه سفارشی (برآورد بر اساس متراژ)</h3>
+              <p class="product-desc">مناسب کارگاه‌ها و فروشگاه‌های دکوراسیون که قیمت نهایی را پس از بررسی ابعاد، جنس صفحه و یراق‌آلات اعلام می‌کنند.</p>
+            </div>
+            <div class="product-foot">
+              <span class="product-unit tabular">پیش‌فرض افزودن: ۶ متر طول</span>
+              <button type="button" class="btn-outline" onclick="addToQuote('کابینت آشپزخانه سفارشی (متر طول)', 6)">+ افزودن به استعلام</button>
+            </div>
+          </article>
+
+          <article class="product-row">
+            <div>
+              <div class="product-top">
+                <span class="product-cat">فروشگاه کوچک · قیمت روز بازار</span>
+                <span class="product-sku">SOLAR-550W</span>
+              </div>
+              <h3 class="product-name">پنل خورشیدی ۵۵۰ وات مونوکریستال</h3>
+              <p class="product-desc">مناسب فروشگاه‌های تجهیزات فنی و کالاهای وارداتی که به دلیل نوسان نرخ ارز، قیمت لحظه‌ای در پیش‌فاکتور اعلام می‌شود.</p>
+            </div>
+            <div class="product-foot">
+              <span class="product-unit tabular">پیش‌فرض افزودن: ۴ عدد</span>
+              <button type="button" class="btn-outline" onclick="addToQuote('پنل خورشیدی ۵۵۰ وات مونوکریستال', 4)">+ افزودن به استعلام</button>
+            </div>
+          </article>
+
+          <article class="product-row">
+            <div>
+              <div class="product-top">
+                <span class="product-cat">فروش عمده · پروژه‌ای</span>
+                <span class="product-sku">SCH-40-6IN</span>
+              </div>
+              <h3 class="product-name">لوله مانیسمان رده ۴۰ بدون درز (۶ اینچ)</h3>
+              <p class="product-desc">تامین سفارش‌های تاسیساتی و پروژه‌ای با امکان درج شناسه خریدار و تعیین مهلت اعتبار قیمت در پیش‌فاکتور.</p>
+            </div>
+            <div class="product-foot">
+              <span class="product-unit tabular">پیش‌فرض افزودن: ۱۲ شاخه</span>
+              <button type="button" class="btn-outline" onclick="addToQuote('لوله مانیسمان رده ۴۰ (۶ اینچ)', 12)">+ افزودن به استعلام</button>
+            </div>
+          </article>
+
+          <article class="product-row">
+            <div>
+              <div class="product-top">
+                <span class="product-cat">فروش شرکتی · B2B</span>
+                <span class="product-sku">MOTOR-11KW</span>
+              </div>
+              <h3 class="product-name">الکتروموتور ۱۱ کیلووات سه‌فاز موتوژن</h3>
+              <p class="product-desc">مناسب خریدهای کارگاهی و سازمانی همراه با قیمت‌گذاری تفکیکی اقلام و ارسال مستقیم لینک پرداخت آنلاین برای مشتری.</p>
+            </div>
+            <div class="product-foot">
+              <span class="product-unit tabular">پیش‌فرض افزودن: ۲ دستگاه</span>
+              <button type="button" class="btn-outline" onclick="addToQuote('الکتروموتور ۱۱ کیلووات موتوژن', 2)">+ افزودن به استعلام</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Split Live Pricing Desk + Live Mini Proforma Sheet -->
+        <div class="pricing-sim-wrap" id="pricing-simulator">
+          <div class="sim-head">
+            <div>
+              <span class="section-rubric">میز قیمت‌گذاری مدیر و پیش‌نمایش زنده برگه پیش‌فاکتور</span>
+              <h3>آزمایش میز قیمت‌گذاری مدیر</h3>
+              <p>نام خریدار، مهلت اعتبار، قیمت واحد، تخفیف ردیفی یا مالیات ۱۰٪ را تغییر دهید تا برگه پیش‌فاکتور کنار صفحه به‌صورت زنده به‌روز شود. با ثبت سبد استعلام بالا، اقلام و نام خریدار شما مستقیم اینجا بارگذاری می‌شوند.</p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="resetPricingSim()">بازنشانی اعداد نمونه</button>
+          </div>
+
+          <div class="sim-workspace">
+            <div class="sim-panel">
+              <div class="sim-meta-bar">
+                <div class="sim-field-group">
+                  <label for="sim-buyer-name" class="sim-field-label">نام خریدار / شرکت درج‌شده در پیش‌فاکتور</label>
+                  <input type="text" id="sim-buyer-name" class="sim-buyer-input" value="مهندس رضا کریمی / کارگاه فنی کاسپین" oninput="recalcPricingSim()">
+                </div>
+
+                <div class="sim-field-group">
+                  <span class="sim-field-label">مهلت اعتبار قیمت</span>
+                  <div class="validity-group" role="group" aria-label="انتخاب مهلت اعتبار پیش‌فاکتور">
+                    <button type="button" class="validity-btn" data-validity="۲۴ ساعت" onclick="setSimValidity(this)">۲۴ ساعت</button>
+                    <button type="button" class="validity-btn is-active" data-validity="۷۲ ساعت" onclick="setSimValidity(this)">۷۲ ساعت</button>
+                    <button type="button" class="validity-btn" data-validity="۷ روز" onclick="setSimValidity(this)">۷ روز</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-table-wrap">
+                <table class="sim-table">
+                  <thead>
+                    <tr>
+                      <th>عنوان کالا / خدمت</th>
+                      <th>تعداد</th>
+                      <th>قیمت واحد (تومان)</th>
+                      <th>تخفیف (٪)</th>
+                      <th>مبلغ ردیف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sim-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="sim-controls-bar">
+                <div class="sim-control-row">
+                  <label for="sim-extra-discount">تخفیف کلی (تومان)</label>
+                  <div class="sim-input-cell">
+                    <input type="text" id="sim-extra-discount" class="sim-input tabular" value="0" inputmode="numeric" oninput="recalcPricingSim()">
+                    <span class="sim-price-hint tabular" id="sim-extra-discount-hint">۰ تومان</span>
+                  </div>
+                </div>
+
+                <label class="sim-vat-toggle">
+                  <input type="checkbox" id="sim-vat-toggle" checked onchange="recalcPricingSim()">
+                  <span>اعمال مالیات بر ارزش افزوده (۱۰٪)</span>
+                </label>
+              </div>
+            </div>
+
+            <aside class="proforma-sheet" aria-label="پیش‌نمایش زنده برگه پیش‌فاکتور">
+              <div class="proforma-sheet-head">
+                <div>
+                  <div class="proforma-sheet-title">پیش‌فاکتور فروش</div>
+                  <div class="proforma-sheet-sub tabular">شماره سند: ۱۴۰۴-۰۸۴۲ · به‌روزرسانی لحظه‌ای</div>
+                </div>
+                <span class="proforma-sheet-badge tabular" id="sheet-validity">اعتبار: ۷۲ ساعت</span>
+              </div>
+
+              <div class="proforma-meta-grid">
+                <div>
+                  <span class="proforma-meta-label">خریدار:</span>
+                  <span class="proforma-meta-val" id="sheet-buyer">مهندس رضا کریمی / کارگاه فنی کاسپین</span>
+                </div>
+                <div class="tabular">
+                  <span class="proforma-meta-label">اقلام:</span>
+                  <span class="proforma-meta-val" id="sheet-item-count">۳ ردیف</span>
+                </div>
+              </div>
+
+              <ul class="proforma-items tabular" id="sheet-items-list"></ul>
+
+              <div class="sim-ledger tabular">
+                <div class="sim-ledger-row">
+                  <span>جمع کل اقلام پیش از تخفیف</span>
+                  <strong id="sim-subtotal">۰ تومان</strong>
+                </div>
+                <div class="sim-ledger-row">
+                  <span>مجموع تخفیف‌ها (ردیفی + کلی)</span>
+                  <strong id="sim-discount-total">۰ تومان</strong>
+                </div>
+                <div class="sim-ledger-row">
+                  <span>مالیات بر ارزش افزوده (۱۰٪)</span>
+                  <strong id="sim-vat-total">۰ تومان</strong>
+                </div>
+                <div class="sim-ledger-row sim-ledger-grand">
+                  <span>مبلغ قابل پرداخت</span>
+                  <strong id="sim-grand-total">۰ تومان</strong>
+                </div>
+              </div>
+
+              <div class="sim-actions">
+                <a href="docs/quote-preview.pdf" class="btn-primary" target="_blank" rel="noopener noreferrer">مشاهده نمونه واقعی PDF</a>
+                <button type="button" class="btn-secondary" onclick="openModal()">ثبت استعلام جدید</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Who Is It For (Small Shops + B2B) -->
+    <section class="band" id="use-cases">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۲</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">کاربرد در کسب‌وکارهای واقعی</span>
+              <h2 class="section-title">مناسب کدام فروشگاه‌هاست؟</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            از کارگاه‌های کوچک و فروشگاه‌های کالای سفارشی تا شرکت‌های پخش و فروش پروژه‌ای؛ هرجا قیمت نهایی به شرایط سفارش یا نرخ روز وابسته است، نرخنگار جایگزین تماس‌های پراکنده می‌شود.
+          </p>
+        </div>
+
+        <div class="usecase-grid">
+          <article class="usecase-item">
+            <span class="usecase-num tabular">۰۱</span>
+            <div>
+              <h3 class="usecase-title">فروشگاه‌های کوچک سفارشی (دکوراسیون و کابینت)</h3>
+              <p class="usecase-desc">برآورد قیمت دقیق بر اساس متراژ، نوع متریال و یراق‌آلات انتخابی مشتری پیش از نهایی‌شدن سفارش.</p>
+            </div>
+          </article>
+
+          <article class="usecase-item">
+            <span class="usecase-num tabular">۰۲</span>
+            <div>
+              <h3 class="usecase-title">چاپ، بسته‌بندی و هدایای تبلیغاتی</h3>
+              <p class="usecase-desc">دریافت تیراژ، ابعاد و توضیحات فایل چاپی در سبد استعلام و ارسال سریع پیش‌فاکتور تفکیکی.</p>
+            </div>
+          </article>
+
+          <article class="usecase-item">
+            <span class="usecase-num tabular">۰۳</span>
+            <div>
+              <h3 class="usecase-title">تجهیزات تخصصی، صنعتی و پزشکی</h3>
+              <p class="usecase-desc">اعلام نرخ روز دستگاه‌ها و قطعات وارداتی با تعیین مهلت اعتبار قیمت (مانند ۲۴ یا ۷۲ ساعت).</p>
+            </div>
+          </article>
+
+          <article class="usecase-item">
+            <span class="usecase-num tabular">۰۴</span>
+            <div>
+              <h3 class="usecase-title">مصالح ساختمانی، آهن‌آلات و تاسیسات</h3>
+              <p class="usecase-desc">ثبت لیست چندقلمی مصالح پروژه، قیمت‌گذاری شاخه‌ای یا وزنی و صدور پیش‌فاکتور رسمی A4.</p>
+            </div>
+          </article>
+
+          <article class="usecase-item">
+            <span class="usecase-num tabular">۰۵</span>
+            <div>
+              <h3 class="usecase-title">عمده‌فروشی و پخش مویرگی (B2B)</h3>
+              <p class="usecase-desc">اعمال تخفیف پلکانی بر اساس حجم خرید همکاران و درج شناسه ملی و کد اقتصادی در پیش‌فاکتور.</p>
+            </div>
+          </article>
+
+          <article class="usecase-item">
+            <span class="usecase-num tabular">۰۶</span>
+            <div>
+              <h3 class="usecase-title">خدمات فنی، نصب و پیمانکاری پروژه‌ای</h3>
+              <p class="usecase-desc">ترکیب اقلام کالایی و خدمات اجرایی در یک درخواست منظم به همراه ارسال مستقیم لینک پرداخت آنلاین.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Storefront Real Screenshots -->
+    <section class="band band-tinted" id="storefront-shots">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۳</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">تصاویر واقعی نمای فروشگاه</span>
+              <h2 class="section-title">تجربه خریدار از صفحه محصول تا ثبت استعلام</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            تصاویر زیر مستقیماً از محیط نصب‌شده افزونه روی ووکامرس گرفته شده‌اند؛ بدون قالب اضافه و با ساختار سبک و سازگار با پوسته‌های فارسی.
+          </p>
+        </div>
+
+        <div class="split-feature">
+          <figure class="editorial-figure">
+            <img src="docs/shots/frontend-quote-button.png" alt="دکمه افزودن به استعلام قیمت در صفحه محصول ووکامرس">
+            <figcaption>
+              <span>نمای دکمه استعلام قیمت در صفحه محصول به جای یا در کنار دکمه خرید</span>
+              <span class="fig-index tabular">تصویر ۰۲</span>
+            </figcaption>
+          </figure>
+
+          <div class="editorial-note">
+            <h3>فعال‌سازی انعطاف‌پذیر روی همه یا بخشی از محصولات</h3>
+            <p>
+              می‌توانید استعلام قیمت را برای کل فروشگاه، فقط دسته‌بندی‌های خاص یا صرفاً کالاهای بدون قیمت فعال کنید تا محصولات معمولی همچنان فروش مستقیم داشته باشند.
+            </p>
+            <ul class="check-list">
+              <li>نمایش سبد استعلام شناور بدون بارگذاری مجدد صفحه</li>
+              <li>ثبت سریع نام، شماره موبایل و توضیحات خریدار</li>
+              <li>بررسی صحت شماره موبایل پیش از ثبت درخواست</li>
+            </ul>
           </div>
         </div>
 
-        <div class="f-item">
-          <div class="f-icon" style="width:32px;height:32px;border-radius:50%;background:#e0f2fe;color:#0369a1;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;">۳</div>
+        <div class="shots-pair">
+          <figure class="editorial-figure">
+            <img src="docs/shots/floating-quote-drawer.png" alt="سبد استعلام شناور و فرم ثبت مشخصات خریدار">
+            <figcaption>
+              <span>سبد استعلام شناور و فرم ثبت مشخصات خریدار</span>
+              <span class="fig-index tabular">تصویر ۰۳</span>
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-figure">
+            <img src="docs/shots/validation-errors.png" alt="اعتبارسنجی شماره موبایل و جلوگیری از ثبت استعلام ناقص">
+            <figcaption>
+              <span>اعتبارسنجی شماره موبایل و جلوگیری از ثبت استعلام ناقص</span>
+              <span class="fig-index tabular">تصویر ۰۴</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Admin Desk Walkthrough -->
+    <section class="band" id="admin-demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۴</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">میزکار مدیریت در وردپرس</span>
+              <h2 class="section-title">بررسی درخواست‌ها و قیمت‌گذاری تفکیکی اقلام</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            تمام استعلام‌ها در ساختار استاندارد سفارش‌های ووکامرس ذخیره می‌شوند. مدیر فروش قیمت واحد، تخفیف، مالیات و مهلت اعتبار را ثبت کرده و پیش‌فاکتور را با یک کلیک صادر می‌کند.
+          </p>
+        </div>
+
+        <div class="lead-shot">
+          <figure class="editorial-figure">
+            <img src="docs/shots/admin-dashboard.png" alt="داشبورد استعلام‌ها و نمودار ۱۴ روز اخیر در پیشخوان وردپرس">
+            <figcaption>
+              <span>داشبورد استعلام‌ها، شمارنده وضعیت‌ها و نمودار ۱۴ روز اخیر</span>
+              <span class="fig-index tabular">تصویر ۰۵</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="shots-pair">
+          <figure class="editorial-figure">
+            <img src="docs/shots/quote-pricing.png" alt="باکس قیمت‌گذاری اقلام و تعیین مهلت اعتبار در صفحه سفارش">
+            <figcaption>
+              <span>باکس قیمت‌گذاری اقلام، محاسبه جمع کل و تعیین مهلت اعتبار</span>
+              <span class="fig-index tabular">تصویر ۰۶</span>
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-figure">
+            <img src="docs/shots/quote-list.png" alt="فهرست استعلام‌های ثبت‌شده در سفارش‌های ووکامرس">
+            <figcaption>
+              <span>فهرست استعلام‌های ثبت‌شده در لیست سفارش‌های ووکامرس</span>
+              <span class="fig-index tabular">تصویر ۰۷</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="split-feature-rev">
+          <div class="editorial-note">
+            <h3>اتصال امن اپلیکیشن همراه از داخل پیشخوان</h3>
+            <p>
+              در تب «اپلیکیشن همراه»، یک بارکد QR اختصاصی برای اتصال گوشی مدیر یا کارشناس فروش تولید می‌شود. بدون درگیر شدن با تنظیمات پیچیده کلید API، گوشی در چند ثانیه به فروشگاه متصل می‌شود.
+            </p>
+            <ul class="check-list">
+              <li>امکان لغو دسترسی هر دستگاه از داخل همین صفحه</li>
+              <li>سازگار کامل با ساختار جدید سفارش‌های ووکامرس (HPOS)</li>
+              <li>ثبت تاریخچه وضعیت هر استعلام در یادداشت‌های سفارش</li>
+            </ul>
+          </div>
+
+          <figure class="editorial-figure">
+            <img src="docs/shots/admin-app-tab-live.png" alt="تب اتصال اپلیکیشن همراه و بارکد QR در تنظیمات پیشخوان">
+            <figcaption>
+              <span>تب اتصال اپلیکیشن همراه و اسکن بارکد QR اختصاصی</span>
+              <span class="fig-index tabular">تصویر ۰۸</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Proforma PDF Output (Inverted Deep-Forest Editorial Band) -->
+    <section class="band band-inverted" id="pdf-demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۵</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">خروجی چاپی و دیجیتال</span>
+              <h2 class="section-title">پیش‌فاکتور PDF استاندارد با جدول ۱۱ ستونی</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            خروجی A4 با کتابخانه داخلی mPDF و فونت فارسی وزیرمتن روی خود هاست تولید می‌شود؛ خوانا در موبایل، آماده چاپ و همراه با لینک پرداخت آنلاین برای تبدیل سریع پیش‌فاکتور به سفارش نهایی.
+          </p>
+        </div>
+
+        <div class="pdf-grid">
           <div>
-            <div class="f-title">مهر، امضا و لینک پرداخت آنلاین</div>
-            <div class="f-desc">درج لوگوی فروشگاه، اطلاعات بانکی و شماره شبا، مهر و امضا و لینک مستقیم برای ورود مشتری به صفحه پرداخت آنلاین پیش‌فاکتور.</div>
+            <figure class="editorial-figure">
+              <img src="docs/pdf-final-70.png" alt="نمونه پیش‌فاکتور PDF استاندارد ۱۱ ستونی نرخنگار">
+              <figcaption>
+                <span>خروجی واقعی پیش‌فاکتور A4 با فونت وزیرمتن، مهر و امضا و مشخصات طرفین</span>
+                <span class="fig-index tabular">تصویر ۰۹</span>
+              </figcaption>
+            </figure>
+
+            <div class="pdf-download-bar">
+              <span class="pdf-download-note">برای بررسی دقت چاپ و خوانایی اعداد فارسی، فایل اصلی را باز کنید:</span>
+              <a href="docs/quote-preview.pdf" class="btn-primary" target="_blank" rel="noopener noreferrer">دانلود نمونه پیش‌فاکتور (PDF)</a>
+            </div>
+          </div>
+
+          <ol class="spec-ledger">
+            <li>
+              <span class="spec-num tabular">۰۱</span>
+              <div>
+                <h3 class="spec-title">جدول استاندارد ۱۱ ستونی در قطع A4</h3>
+                <p class="spec-desc">شامل مشخصات فروشنده و خریدار (شناسه ملی، کد اقتصادی، شماره ثبت، کد پستی و نشانی) به همراه ۱۱ ستون تفکیکی محاسبات، تخفیف و مالیات.</p>
+              </div>
+            </li>
+            <li>
+              <span class="spec-num tabular">۰۲</span>
+              <div>
+                <h3 class="spec-title">فونت فارسی وزیرمتن و موتور داخلی mPDF</h3>
+                <p class="spec-desc">بدون نیاز به نصب ابزار جانبی روی سرور؛ اعداد و متن‌های راست‌به‌چپ در چاپ کاغذی و نمایش موبایل بدون به‌هم‌ریختگی رندر می‌شوند.</p>
+              </div>
+            </li>
+            <li>
+              <span class="spec-num tabular">۰۳</span>
+              <div>
+                <h3 class="spec-title">لوگو، مهر و امضا، شماره شبا و لینک پرداخت آنلاین</h3>
+                <p class="spec-desc">تصویر مهر و امضای فروشگاه، اطلاعات حساب بانکی و لینک مستقیم صفحه پرداخت ووکامرس در پایین پیش‌فاکتور درج می‌شود.</p>
+              </div>
+            </li>
+            <li>
+              <span class="spec-num tabular">۰۴</span>
+              <div>
+                <h3 class="spec-title">تعیین مهلت اعتبار قیمت پیشنهادی</h3>
+                <p class="spec-desc">برای کالاهای با قیمت روز می‌توانید مدت اعتبار پیش‌فاکتور (مانند ۲۴ یا ۷۲ ساعت) را تعیین کنید تا در سند چاپ شود.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Bale & Eitaa Messengers + Android Companion App -->
+    <section class="band" id="automation">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۶</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">اطلاع‌رسانی و مدیریت خارج از دفتر</span>
+              <h2 class="section-title">بله و ایتا به همراه اپلیکیشن اندروید مدیر فروش</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            به محض ثبت استعلام، تیم فروش روی موبایل و پیام‌رسان باخبر می‌شود و پس از درج قیمت، فایل PDF و لینک پرداخت مستقیم به دست خریدار می‌رسد.
+          </p>
+        </div>
+
+        <!-- Part A: Bale & Eitaa -->
+        <div class="split-feature-rev mt-0">
+          <div class="editorial-note">
+            <h3>اتصال مستقیم به بازوی بله و ربات ایتا</h3>
+            <p>
+              ارسال پیام‌ها مستقیماً از طریق API رسمی بله و ایتا و با ماژول استاندارد cURL انجام می‌شود؛ بدون نیاز به سرور واسط یا تنظیمات پیچیده.
+            </p>
+            <ul class="check-list">
+              <li>ارسال فوری خلاصه استعلام جدید برای مدیر یا کارشناس فروش</li>
+              <li>تحویل خودکار فایل PDF پیش‌فاکتور و لینک پرداخت به خریدار در بله و ایتا</li>
+              <li>امکان پیگیری وضعیت استعلام توسط خریدار در ربات پاسخگو</li>
+              <li>هدایت استعلام هر دسته‌بندی محصول به کارشناس فروش همان بخش</li>
+            </ul>
+          </div>
+
+          <figure class="editorial-figure editorial-figure-paper">
+            <img src="docs/infographics/infographic-05-messengers.jpg" alt="ارسال مستقیم پیش‌فاکتور و اعلان استعلام در بله و ایتا">
+            <figcaption>
+              <span>گردش ارسال اعلان‌ها و فایل پیش‌فاکتور در بله، ایتا و پیامک</span>
+              <span class="fig-index tabular">تصویر ۱۰</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Part B: Android Companion App -->
+        <div class="subsection-divider" id="mobile">
+          <div class="split-feature">
+            <div class="editorial-note">
+              <h3>اپلیکیشن اندروید همراه برای قیمت‌گذاری سریع با موبایل</h3>
+              <p>
+                زمانی که پشت سیستم نیستید، استعلام‌های جدید را در کارتابل گوشی ببینید، قیمت واحد هر ردیف و تخفیف را وارد کنید، پیش‌فاکتور را صادر کنید یا مستقیم با خریدار تماس بگیرید.
+              </p>
+              <div class="action-row">
+                <a href="https://github.com/HasanMfar/nerkhnegar-companion-releases/releases/latest" class="btn-primary" target="_blank" rel="noopener noreferrer">دریافت فایل APK اپلیکیشن</a>
+                <a href="docs/shots/mobile/03-dashboard-screen.png" class="btn-secondary" target="_blank" rel="noopener noreferrer">نمای تمام‌صفحه کارتابل</a>
+              </div>
+            </div>
+
+            <div class="editorial-note">
+              <ul class="check-list">
+                <li>اتصال به سایت فقط با اسکن بارکد QR داخل پیشخوان وردپرس</li>
+                <li>مشاهده کامل اقلام، تعداد درخواستی و یادداشت خریدار</li>
+                <li>ثبت قیمت تفکیکی، مهلت اعتبار و ارسال پیش‌فاکتور از موبایل</li>
+                <li>تفکیک واضح استعلام‌های در انتظار قیمت و قیمت‌گذاری‌شده</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mobile-shots-grid">
+            <figure class="editorial-figure mobile-plate">
+              <div class="mobile-plate-frame">
+                <img src="docs/shots/mobile/03-dashboard-screen.png" alt="کارتابل استعلام‌ها در اپلیکیشن اندروید نرخنگار">
+              </div>
+              <figcaption>
+                <span class="mobile-plate-head">
+                  <span class="mobile-plate-num tabular">۰۱</span>
+                  <span class="mobile-plate-title">کارتابل استعلام‌ها</span>
+                </span>
+                <span class="mobile-plate-desc">جستجو، فیلتر وضعیت و مشاهده سریع درخواست‌های در انتظار قیمت.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-figure mobile-plate">
+              <div class="mobile-plate-frame">
+                <img src="docs/shots/mobile/04-pricing-desk-screen.png" alt="میز قیمت‌گذاری موبایل در اپلیکیشن اندروید نرخنگار">
+              </div>
+              <figcaption>
+                <span class="mobile-plate-head">
+                  <span class="mobile-plate-num tabular">۰۲</span>
+                  <span class="mobile-plate-title">میز قیمت‌گذاری موبایل</span>
+                </span>
+                <span class="mobile-plate-desc">درج قیمت واحد، درصد تخفیف هر ردیف و صدور آنی پیش‌فاکتور.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-figure mobile-plate">
+              <div class="mobile-plate-frame">
+                <img src="docs/shots/mobile/05-quote-detail-screen.png" alt="مشخصات و اقلام خریدار در اپلیکیشن اندروید نرخنگار">
+              </div>
+              <figcaption>
+                <span class="mobile-plate-head">
+                  <span class="mobile-plate-num tabular">۰۳</span>
+                  <span class="mobile-plate-title">جزئیات و اقلام خریدار</span>
+                </span>
+                <span class="mobile-plate-desc">بررسی شماره تماس، مهلت اعتبار و توضیحات مشتری پیش از نرخ‌دهی.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-figure mobile-plate">
+              <div class="mobile-plate-frame">
+                <img src="docs/shots/mobile/06-quote-detail-priced-screen.png" alt="پیش‌فاکتور قیمت‌گذاری‌شده در اپلیکیشن اندروید نرخنگار">
+              </div>
+              <figcaption>
+                <span class="mobile-plate-head">
+                  <span class="mobile-plate-num tabular">۰۴</span>
+                  <span class="mobile-plate-title">پیش‌فاکتور قیمت‌گذاری‌شده</span>
+                </span>
+                <span class="mobile-plate-desc">مشاهده فایل PDF، ارسال مستقیم به خریدار یا ویرایش مجدد نرخ‌ها.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Comprehensive Feature Index -->
+    <section class="band band-tinted" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۷</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">فهرست مستند قابلیت‌ها</span>
+              <h2 class="section-title">فهرست کامل امکانات نرخنگار</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            مرور یکپارچه تمام امکانات پیاده‌سازی‌شده در افزونه نرخنگار؛ از نمای خریدار و موتور داخلی PDF تا اتصال پیام‌رسان‌ها و اپلیکیشن اندروید همراه.
+          </p>
+        </div>
+
+        <div class="feature-index-grid">
+          <div class="feature-group">
+            <div class="feature-group-head">
+              <span class="feature-group-num tabular">۰۱</span>
+              <h3 class="feature-group-title">سبد استعلام و نمای فروشگاه</h3>
+            </div>
+            <ul class="check-list">
+              <li>فعال‌سازی انتخابی روی کل فروشگاه، دسته‌بندی‌های خاص یا کالاهای بدون قیمت</li>
+              <li>نمایش دکمه استعلام قیمت به جای یا در کنار دکمه افزودن به سبد خرید ووکامرس</li>
+              <li>سبد استعلام شناور سبک و بدون بارگذاری مجدد صفحه با امکان ویرایش تعداد اقلام</li>
+              <li>اعتبارسنجی شماره موبایل و دریافت نام، شناسه ملی، کد اقتصادی و توضیحات خریدار</li>
+            </ul>
+          </div>
+
+          <div class="feature-group">
+            <div class="feature-group-head">
+              <span class="feature-group-num tabular">۰۲</span>
+              <h3 class="feature-group-title">میز قیمت‌گذاری و پیش‌فاکتور PDF</h3>
+            </div>
+            <ul class="check-list">
+              <li>ثبت قیمت واحد، درصد تخفیف، مالیات و مهلت اعتبار در صفحه مدیریت سفارش ووکامرس</li>
+              <li>تولید پیش‌فاکتور A4 ۱۱ ستونی با موتور داخلی mPDF و فونت فارسی وزیرمتن</li>
+              <li>درج لوگو، تصویر مهر و امضای فروشگاه، شماره شبا و لینک پرداخت مستقیم ووکامرس</li>
+              <li>داشبورد اختصاصی آمار استعلام‌ها، نمودار ۱۴ روز اخیر و ثبت تاریخچه وضعیت‌ها</li>
+            </ul>
+          </div>
+
+          <div class="feature-group">
+            <div class="feature-group-head">
+              <span class="feature-group-num tabular">۰۳</span>
+              <h3 class="feature-group-title">بله، ایتا و پیامک</h3>
+            </div>
+            <ul class="check-list">
+              <li>اتصال مستقیم به بازوی بله و ربات ایتا از طریق API رسمی و ماژول استاندارد cURL</li>
+              <li>ارسال فوری خلاصه استعلام جدید به مدیر فروشگاه یا کارشناس فروش همان دسته‌بندی</li>
+              <li>تحویل خودکار فایل PDF پیش‌فاکتور و لینک پرداخت آنلاین به خریدار در بله و ایتا</li>
+              <li>پشتیبانی از پیگیری وضعیت سفارش در ربات و ارسال پیامک با پترن اختصاصی</li>
+            </ul>
+          </div>
+
+          <div class="feature-group">
+            <div class="feature-group-head">
+              <span class="feature-group-num tabular">۰۴</span>
+              <h3 class="feature-group-title">اپلیکیشن اندروید و ساختار فنی</h3>
+            </div>
+            <ul class="check-list">
+              <li>اپلیکیشن اندروید همراه با اتصال امن از طریق اسکن بارکد QR داخل پیشخوان وردپرس</li>
+              <li>بررسی کارتابل استعلام‌ها، درج قیمت اقلام و صدور پیش‌فاکتور خارج از دفتر</li>
+              <li>سازگاری کامل با ساختار جدید ذخیره‌سازی سفارش‌های ووکامرس (HPOS)</li>
+              <li>لایسنس رسمی راست‌چین، رابط کاربری کاملاً راست‌به‌چپ و راهنمای آفلاین فارسی</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: Package Contents, Technical Ledger & Honest FAQ -->
+    <section class="band" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-numeral tabular" aria-hidden="true">۰۸</span>
+            <div class="section-heading-text">
+              <span class="section-rubric">بسته تحویلی و پاسخ‌های شفاف</span>
+              <h2 class="section-title">محتویات بسته، پیش‌نیازها و پرسش‌های متداول</h2>
+            </div>
+          </div>
+          <p class="section-desc">
+            فهرست دقیق فایل‌هایی که پس از خرید از راست‌چین دریافت می‌کنید، پیش‌نیازهای واقعی سرور و پاسخ به رایج‌ترین پرسش‌های مدیران فروشگاه‌ها.
+          </p>
+        </div>
+
+        <div class="spec-sheet-grid">
+          <div class="spec-sheet-card">
+            <h3 class="spec-sheet-title">محتویات بسته تحویلی راست‌چین</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th><span class="spec-code">woo-smart-quote.zip</span></th>
+                  <td>فایل نصبی افزونه نرخنگار (نسخه ۱.۰.۰) آماده بارگذاری در پیشخوان وردپرس</td>
+                </tr>
+                <tr>
+                  <th>راهنمای نصب (PDF)</th>
+                  <td>مستندات مصور فارسی برای مطالعه آفلاین و چاپ گام‌به‌گام تنظیمات</td>
+                </tr>
+                <tr>
+                  <th>راهنمای نصب (HTML)</th>
+                  <td>نسخه مرورگری راهنما با تصاویر داخلی بدون نیاز به اتصال اینترنت</td>
+                </tr>
+                <tr>
+                  <th>مستندات قبل از نصب</th>
+                  <td>چک‌لیست پیش‌نیازهای هاست، فعال‌سازی لایسنس و نکات اولیه راه‌اندازی</td>
+                </tr>
+                <tr>
+                  <th>اپلیکیشن اندروید (APK)</th>
+                  <td>دسترسی به فایل نصبی و بارکد QR اتصال مستقیم از داخل تب اپلیکیشن همراه</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-sheet-card">
+            <h3 class="spec-sheet-title">پیش‌نیازهای فنی سرور و لایسنس</h3>
+            <table class="spec-table tabular">
+              <tbody>
+                <tr>
+                  <th>نسخه PHP سرور</th>
+                  <td>PHP 8.0 تا 8.3 (سازگار و آزموده‌شده در نسخه‌های پایدار)</td>
+                </tr>
+                <tr>
+                  <th>وردپرس و ووکامرس</th>
+                  <td>WordPress 6.0+ · WooCommerce 7.0 تا 9.x (سازگار کامل با HPOS)</td>
+                </tr>
+                <tr>
+                  <th>ماژول‌های استاندارد PHP</th>
+                  <td>فعال بودن cURL، GD و mbstring روی هاست</td>
+                </tr>
+                <tr>
+                  <th>ماژول اجرای لایسنس</th>
+                  <td>فعال بودن ionCube Loader (در اغلب هاست‌های وردپرسی ایران فعال است)</td>
+                </tr>
+                <tr>
+                  <th>لایسنس و پشتیبانی</th>
+                  <td>لایسنس رسمی راست‌چین · ۶ ماه پشتیبانی تیکتی و مستندات فارسی</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="f-item">
-          <div class="f-icon" style="width:32px;height:32px;border-radius:50%;background:#e0f2fe;color:#0369a1;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;">۴</div>
-          <div>
-            <div class="f-title">تعیین مهلت اعتبار پیشنهاد قیمت</div>
-            <div class="f-desc">امکان مشخص کردن مدت اعتبار پیش‌فاکتور (مثلاً ۲۴ ساعت یا ۳ روز کاری) برای کالاهای دارای نوسان قیمت.</div>
+        <div class="faq-list">
+          <details class="faq-accordion" open>
+            <summary class="faq-summary">
+              <span>آیا این افزونه فقط مناسب عمده‌فروشی است یا فروشگاه‌های کوچک هم کاربرد دارد؟</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-a">برای هر دو گروه طراحی شده است. اگر فروشگاه کوچکی دارید که محصولات سفارشی (مانند دکوراسیون، چاپ یا قطعات فنی) یا کالاهای قیمت‌روز می‌فروشد، می‌توانید استعلام را فقط روی همان محصولات فعال کنید و بقیه کالاها را با فروش عادی نگه دارید.</p>
+          </details>
+
+          <details class="faq-accordion">
+            <summary class="faq-summary">
+              <span>نحوه فعال‌سازی لایسنس و پیش‌نیاز ionCube Loader چگونه است؟</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-a">افزونه از سیستم لایسنس رسمی راست‌چین استفاده می‌کند و روی دامنه ثبت‌شده در حساب کاربری راست‌چین شما فعال می‌شود. برای اجرای بخش لایسنس، فعال بودن افزونه استاندارد ionCube Loader روی هاست الزامی است که روی اغلب هاست‌های وردپرسی ایران به‌صورت پیش‌فرض فعال است.</p>
+          </details>
+
+          <details class="faq-accordion">
+            <summary class="faq-summary">
+              <span>آیا تولید پیش‌فاکتور PDF به ابزار جانبی روی سرور نیاز دارد؟</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-a">خیر؛ کتابخانه mPDF و فونت فارسی وزیرمتن درون خود افزونه قرار دارند. کافی است ماژول استاندارد mbstring روی PHP فعال باشد تا خروجی A4 فارسی بدون نیاز به سرویس خارجی تولید شود.</p>
+          </details>
+
+          <details class="faq-accordion">
+            <summary class="faq-summary">
+              <span>اتصال به بله، ایتا و اپلیکیشن اندروید چقدر زمان می‌برد؟</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-a">برای بله و ایتا کافی است توکن ربات را در تنظیمات افزونه وارد کنید (تنها با ماژول استاندارد cURL). برای اپلیکیشن اندروید نیز بارکد QR نمایش‌داده‌شده در تب «اپلیکیشن همراه» را با دوربین برنامه اسکن می‌کنید تا اتصال برقرار شود.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Footer Editorial Conversion Band -->
+    <section class="prefooter-band" aria-label="دریافت افزونه از راست‌چین">
+      <div class="wrap prefooter-grid">
+        <div>
+          <span class="kicker">آماده راه‌اندازی روی فروشگاه ووکامرس شما</span>
+          <h2 class="prefooter-title">نرخنگار را از راست‌چین دریافت کنید</h2>
+          <p class="prefooter-desc">
+            همراه با لایسنس رسمی راست‌چین، فایل نصبی افزونه، راهنمای مصور آفلاین فارسی (PDF و HTML)، دسترسی به اپلیکیشن اندروید همراه و ۶ ماه پشتیبانی تیکتی.
+          </p>
+        </div>
+
+        <div class="prefooter-actions">
+          <a href="https://www.rtl-theme.com/" class="btn-primary" target="_blank" rel="noopener noreferrer">مشاهده و خرید در راست‌چین</a>
+          <a href="docs/quote-preview.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">دانلود نمونه PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ft4 Editorial Colophon Footer -->
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon-grid">
+        <div>
+          <div class="colophon-brand">
+            <span class="brand-name">نرخنگار</span>
+            — افزونه استعلام قیمت و پیش‌فاکتور PDF ووکامرس
           </div>
+          <p class="colophon-desc">
+            ارائه‌شده در راست‌چین همراه با لایسنس رسمی راست‌چین، مستندات فارسی نصب و راه‌اندازی و ۶ ماه پشتیبانی تیکتی. طراحی‌شده برای فروشگاه‌های کوچک با محصولات سفارشی یا قیمت‌روز و فروشگاه‌های عمده و شرکتی.
+          </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Section 4: Messengers & Android App Showcase -->
-  <section class="container" id="automation">
-    <div class="section-head">
-      <span class="section-tag">بخش چهارم: پیام‌رسان‌ها و موبایل</span>
-      <h2 class="section-title">اتصال به بله و ایتا + اپلیکیشن اندروید مدیر فروش</h2>
-      <p class="section-subtitle">باخبر شدن از استعلام‌های جدید و ارسال پیش‌فاکتور برای مشتری، روی موبایل و پیام‌رسان‌های داخلی:</p>
-    </div>
-
-    <div class="feature-twins">
-      <div class="twin-card">
-        <div class="twin-head">
-          <div class="twin-icon" style="background: #e0f2fe; color: #0284c7; font-size:15px; font-weight:900;">B/E</div>
-          <div>
-            <h3 class="twin-title">بازوی بله و ربات ایتا</h3>
-            <span class="twin-sub">اطلاع‌رسانی به تیم فروش و تعامل با خریدار</span>
-          </div>
-        </div>
-        <ul class="twin-list">
-          <li>ارسال فوری خلاصه استعلام جدید و فایل PDF برای مدیر یا کارشناس فروش</li>
-          <li>تحویل خودکار فایل پیش‌فاکتور و لینک پرداخت به خریدار در بله و ایتا</li>
-          <li>امکان پیگیری وضعیت استعلام توسط مشتری از طریق ربات پاسخگو</li>
-          <li>ارسال استعلام هر دسته‌بندی محصول به کارشناس فروش همان بخش</li>
-        </ul>
-        <div style="margin-top: 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);">
-          <img src="docs/infographics/infographic-05-messengers.jpg" alt="میزکار قیمت‌گذاری و ارسال مستقیم پیش‌فاکتور در بله، ایتا و پیامک" style="width: 100%; height: auto; display: block;" />
+        <div class="colophon-links">
+          <a href="https://www.rtl-theme.com/" target="_blank" rel="noopener noreferrer">مشاهده و خرید افزونه در راست‌چین ←</a>
+          <a href="docs/quote-preview.pdf" target="_blank" rel="noopener noreferrer">دانلود فایل نمونه پیش‌فاکتور (PDF) ←</a>
+          <a href="https://github.com/HasanMfar/nerkhnegar-companion-releases/releases/latest" target="_blank" rel="noopener noreferrer">دریافت آخرین نسخه اپلیکیشن اندروید (APK) ←</a>
         </div>
       </div>
 
-      <div class="twin-card" id="mobile">
-        <div class="twin-head">
-          <div class="twin-icon" style="background: #f1f5f9; color: #0284c7; font-size:13px; font-weight:900;">APK</div>
-          <div>
-            <h3 class="twin-title">اپلیکیشن اندروید برای مدیر و کارشناس فروش</h3>
-            <span class="twin-sub">بررسی و قیمت‌گذاری استعلام‌ها با گوشی همراه</span>
-          </div>
-        </div>
-        <ul class="twin-list">
-          <li>اتصال به سایت با اسکن بارکد QR از داخل تنظیمات پیشخوان وردپرس</li>
-          <li>دریافت اعلان به محض ثبت درخواست استعلام قیمت توسط مشتری</li>
-          <li>درج قیمت واحد هر کالا، اعمال تخفیف و صدور پیش‌فاکتور بدون نیاز به رایانه</li>
-          <li>امکان تماس تلفنی با خریدار از داخل صفحه جزئیات استعلام</li>
-        </ul>
-        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="https://github.com/HasanMfar/nerkhnegar-companion-releases/releases/latest" class="btn-quote" style="text-decoration:none; background:#059669;" target="_blank" rel="noopener noreferrer">
-            <span>دریافت فایل APK اپلیکیشن</span>
-          </a>
-          <a href="docs/shots/mobile/03-dashboard-screen.png" target="_blank" class="btn-quote" style="text-decoration:none; background:#0284c7;">
-            <span>مشاهده کارتابل موبایل</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile App Showcase Visual Banner -->
-    <div style="margin-top: 24px; text-align: center;">
-      <a href="docs/mobile-features-grid-1600x900.jpg" target="_blank" title="مشاهده در اندازه کامل">
-        <img src="docs/mobile-features-grid-1600x900.jpg" style="width: 100%; max-width: 1100px; border-radius: 16px; border: 1.5px solid #e2e8f0; box-shadow: 0 12px 35px rgba(0,0,0,0.08);" alt="گردش کار در اپلیکیشن همراه نرخنگار">
-      </a>
-    </div>
-
-    <!-- Real Mobile App Screen Mockups -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 24px;">
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); text-align: center;">
-        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #0f172a;">کارتابل استعلام‌ها</h4>
-        <img src="docs/shots/mobile/device-mockup-dashboard.png" alt="کارتابل استعلام‌ها در اپلیکیشن" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); text-align: center;">
-        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #0f172a;">میز قیمت‌گذاری موبایل</h4>
-        <img src="docs/shots/mobile/device-mockup-pricing-desk.png" alt="میز قیمت‌گذاری در موبایل" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); text-align: center;">
-        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #0f172a;">مشخصات و اقلام خریدار</h4>
-        <img src="docs/shots/mobile/device-mockup-quote-detail.png" alt="جزئیات استعلام در موبایل" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-      <div class="admin-showcase-card" style="padding: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); text-align: center;">
-        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #0f172a;">پیش‌فاکتور قیمت‌گذاری‌شده</h4>
-        <img src="docs/shots/mobile/device-mockup-quote-priced.png" alt="پیش‌فاکتور تکمیل‌شده در موبایل" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: FAQ -->
-  <section class="container" id="faq" style="padding-top: 0;">
-    <div class="section-head">
-      <span class="section-tag">پاسخ به سوالات رایج</span>
-      <h2 class="section-title">سوالات متداول قبل از خرید</h2>
-    </div>
-
-    <div class="faq-grid">
-      <div class="faq-item">
-        <div class="faq-q">آیا افزونه با آخرین نسخه ووکامرس و جدول سفارش‌های جدید (HPOS) کار می‌کند؟</div>
-        <div class="faq-a">بله، نرخنگار با ووکامرس ۸ و ۹ و ساختار جدید ذخیره سفارش‌ها (HPOS) سازگار است و در فروشگاه‌های پرمحصول مشکلی ایجاد نمی‌کند.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">برای اتصال به بله و ایتا نیاز به تنظیمات خاصی روی سرور داریم؟</div>
-        <div class="faq-a">خیر، ارتباط با بله و ایتا به صورت مستقیم از روی تمام هاست‌های ایران و خارج انجام می‌شود و فقط به فعال بودن ماژول استاندارد cURL نیاز دارد.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">نحوه فعال‌سازی لایسنس افزونه چگونه است؟</div>
-        <div class="faq-a">افزونه نرخنگار از سیستم لایسنس رسمی راست‌چین پشتیبانی می‌کند و پس از نصب، روی دامنه ثبت‌شده در حساب کاربری راست‌چین شما فعال می‌شود.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">اتصال اپلیکیشن اندروید به سایت چطور انجام می‌شود؟</div>
-        <div class="faq-a">بعد از نصب افزونه، در تب «اپلیکیشن همراه» یک بارکد QR نمایش داده می‌شود. کافی است آن را با دوربین اپلیکیشن اسکن کنید تا گوشی به سایت متصل شود.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h3 style="font-size: 22px; font-weight: 900; margin-bottom: 10px;">نرخنگار | افزونه استعلام قیمت و پیش‌فاکتور رسمی ووکامرس</h3>
-      <p style="color: #94a3b8; font-size: 14px; margin-bottom: 24px;">ارائه شده در راست‌چین همراه با ۶ ماه پشتیبانی تیکتی، مستندات فارسی و لایسنس رسمی راست‌چین</p>
-      <a href="https://www.rtl-theme.com/" class="cta-btn" style="background: #2563eb;" target="_blank">
-        <span>مشاهده و خرید از راست‌چین</span>
-      </a>
-      <div style="margin-top: 35px; font-size: 12px; color: #64748b; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
-        تمامی حقوق برای توسعه‌دهنده محفوظ است • طراحی و پیاده‌سازی برای فروشگاه‌های ووکامرس
+      <div class="colophon-bottom">
+        <span>طراحی و توسعه توسط حسن موسایی‌فر · تمامی حقوق محفوظ است.</span>
+        <span class="tabular">نسخه ۱.۰.۰ · پیش‌نمایش زنده</span>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Basket Widget -->
-  <div class="floating-basket" onclick="openModal()">
+  <!-- Floating Quote Basket Trigger (appears after hero scroll or addToQuote) -->
+  <button type="button" class="floating-basket" id="floating-basket" onclick="openModal()" aria-label="باز کردن سبد استعلام قیمت">
     <span>سبد استعلام قیمت</span>
-    <span class="basket-badge" id="basket-count">۲</span>
+    <span class="basket-badge tabular" id="basket-count">۲</span>
+  </button>
+
+  <!-- Accessible Warm-Paper Screenshot Lightbox -->
+  <div class="lightbox-overlay" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" onclick="handleLightboxClick(event)">
+    <div class="lightbox-stage">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" onclick="closeLightbox()" aria-label="بستن بزرگ‌نمایی">بستن &times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" alt="">
+      </div>
+    </div>
   </div>
 
+  <!-- Live Toast -->
   <div class="wsq-toast" id="wsq-toast" role="status" aria-live="polite"></div>
 
-  <!-- Quote Modal -->
-  <div class="modal-overlay" id="quote-modal">
+  <!-- Interactive Quote Modal -->
+  <div class="modal-overlay" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleOverlayClick(event)">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>ثبت درخواست استعلام قیمت</h3>
-        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <h3 id="modal-title">ثبت درخواست استعلام قیمت</h3>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="بستن پنجره">&times;</button>
       </div>
       <div class="modal-body">
-        <table class="modal-items-table">
-          <thead>
-            <tr>
-              <th>عنوان کالا</th>
-              <th>تعداد</th>
-              <th>حذف</th>
-            </tr>
-          </thead>
-          <tbody id="modal-tbody">
-            <!-- Populated via JS -->
-          </tbody>
-        </table>
+        <div id="modal-items-wrap"></div>
+
+        <div class="form-error" id="form-error" role="alert"></div>
 
         <div class="form-group">
-          <label>نام و نام خانوادگی / نام شرکت خریدار *</label>
-          <input type="text" id="cust-name" value="شرکت مهندسی و بازرگانی کاسپین" />
+          <label for="cust-name">نام و نام خانوادگی / نام شرکت خریدار *</label>
+          <input type="text" id="cust-name" value="مهندس رضا کریمی / کارگاه فنی کاسپین" autocomplete="name">
         </div>
         <div class="form-group">
-          <label>شماره موبایل خریدار (برای ارسال پیامک و پیش‌فاکتور در بله/ایتا) *</label>
-          <input type="text" id="cust-phone" value="۰۹۱۲۳۴۵۶۷۸۹" />
+          <label for="cust-phone">شماره موبایل خریدار (برای ارسال پیش‌فاکتور در بله/ایتا) *</label>
+          <input type="tel" id="cust-phone" class="input-phone" value="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel">
         </div>
         <div class="form-group">
-          <label>شناسه ملی / کد اقتصادی (اختیاری - برای درج در پیش‌فاکتور):</label>
-          <input type="text" id="cust-tax" value="۱۰۱۰۳۴۸۵۹۴" />
+          <label for="cust-tax">شناسه ملی / کد اقتصادی (اختیاری — برای درج در پیش‌فاکتور)</label>
+          <input type="text" id="cust-tax" value="۱۰۱۰۳۴۸۵۹۴" class="tabular">
         </div>
         <div class="form-group">
-          <label>توضیحات یا شرایط درخواستی:</label>
+          <label for="cust-note">توضیحات، متراژ یا شرایط درخواستی</label>
           <textarea rows="2" id="cust-note">لطفاً پیش‌فاکتور با مهلت اعتبار ۷۲ ساعته صادر شود.</textarea>
         </div>
 
-        <button class="btn-submit-quote" onclick="submitQuote()">
-          <span>ثبت درخواست استعلام قیمت</span>
-        </button>
+        <button type="button" class="btn-primary btn-submit-quote" onclick="submitQuote()">ثبت درخواست استعلام قیمت</button>
       </div>
     </div>
   </div>
 
   <script>
     let quoteItems = [
-      { name: 'میلگرد ۱۴ آجدار ذوب‌آهن', qty: 50 },
+      { name: 'کابینت آشپزخانه سفارشی (متر طول)', qty: 6 },
       { name: 'لوله مانیسمان رده ۴۰ (۶ اینچ)', qty: 12 }
     ];
 
     function toFa(value) {
-      return String(value).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      return String(value).replace(/[0-9]/g, function (d) {
+        return '۰۱۲۳۴۵۶۷۸۹'[d];
+      });
+    }
+
+    function toEnDigits(value) {
+      return String(value)
+        .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+        .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
     }
 
     let toastTimer = null;
@@ -1088,67 +3323,381 @@
       }
       toast.classList.add('is-visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4000);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('is-visible');
+      }, 4200);
+    }
+
+    function setFormError(message) {
+      const box = document.getElementById('form-error');
+      if (!message) {
+        box.textContent = '';
+        box.classList.remove('is-visible');
+        return;
+      }
+      box.textContent = message;
+      box.classList.add('is-visible');
+    }
+
+    let basketInteracted = false;
+
+    function syncFloatingBasket() {
+      const btn = document.getElementById('floating-basket');
+      if (!btn) return;
+      const footer = document.querySelector('.colophon');
+      const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight - 24 : false;
+      if ((window.scrollY > 360 || basketInteracted) && !footerInView) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
     }
 
     function updateBadge() {
-      document.getElementById('basket-count').textContent = toFa(quoteItems.length);
+      const countText = toFa(quoteItems.length);
+      document.getElementById('basket-count').textContent = countText;
+      const mastheadCount = document.getElementById('masthead-basket-count');
+      if (mastheadCount) {
+        mastheadCount.textContent = countText;
+      }
     }
 
     function addToQuote(name, qty) {
-      quoteItems.push({ name: name, qty: qty });
+      const existing = quoteItems.find(function (item) { return item.name === name; });
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        quoteItems.push({ name: name, qty: qty });
+      }
+      basketInteracted = true;
       updateBadge();
+      syncFloatingBasket();
       showToast('«' + name + '» به سبد استعلام اضافه شد.', 'success');
     }
 
-    function openModal() {
-      const tbody = document.getElementById('modal-tbody');
-      tbody.innerHTML = '';
-      quoteItems.forEach((item, idx) => {
-        tbody.innerHTML += `
-          <tr>
-            <td>${item.name}</td>
-            <td><strong>${toFa(item.qty)}</strong></td>
-            <td><button style="color:red; border:none; background:none; cursor:pointer;" onclick="removeItem(${idx})">✖</button></td>
-          </tr>
-        `;
+    function renderModalItems() {
+      const wrap = document.getElementById('modal-items-wrap');
+      if (quoteItems.length === 0) {
+        wrap.innerHTML = '<div class="empty-basket-msg">سبد استعلام خالی است. از بخش «آزمایش تعاملی» حداقل یک کالا اضافه کنید.</div>';
+        return;
+      }
+
+      let rows = '';
+      quoteItems.forEach(function (item, idx) {
+        rows +=
+          '<tr>' +
+            '<td>' + item.name + '</td>' +
+            '<td>' +
+              '<span class="qty-control tabular">' +
+                '<button type="button" class="qty-btn" onclick="changeQty(' + idx + ', 1)" aria-label="افزایش تعداد">+</button>' +
+                '<span class="qty-val">' + toFa(item.qty) + '</span>' +
+                '<button type="button" class="qty-btn" onclick="changeQty(' + idx + ', -1)" aria-label="کاهش تعداد">−</button>' +
+              '</span>' +
+            '</td>' +
+            '<td><button type="button" class="remove-btn" onclick="removeItem(' + idx + ')">حذف</button></td>' +
+          '</tr>';
       });
-      document.getElementById('quote-modal').style.display = 'flex';
+
+      wrap.innerHTML =
+        '<table class="modal-items-table">' +
+          '<thead><tr><th>عنوان کالا</th><th>تعداد</th><th>عملیات</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>';
+    }
+
+    function openModal() {
+      setFormError('');
+      renderModalItems();
+      document.getElementById('quote-modal').classList.add('is-open');
     }
 
     function closeModal() {
-      document.getElementById('quote-modal').style.display = 'none';
+      document.getElementById('quote-modal').classList.remove('is-open');
+    }
+
+    function handleOverlayClick(event) {
+      if (event.target && event.target.id === 'quote-modal') {
+        closeModal();
+      }
+    }
+
+    function changeQty(idx, delta) {
+      if (!quoteItems[idx]) return;
+      const next = quoteItems[idx].qty + delta;
+      if (next <= 0) {
+        quoteItems.splice(idx, 1);
+      } else {
+        quoteItems[idx].qty = next;
+      }
+      updateBadge();
+      renderModalItems();
     }
 
     function removeItem(idx) {
       quoteItems.splice(idx, 1);
       updateBadge();
-      openModal();
+      renderModalItems();
     }
 
     function submitQuote() {
       const name = document.getElementById('cust-name').value.trim();
-      const phone = document.getElementById('cust-phone').value.trim();
+      const rawPhone = document.getElementById('cust-phone').value.trim();
+      const normalizedPhone = toEnDigits(rawPhone).replace(/[\s\-()]/g, '');
 
       if (quoteItems.length === 0) {
-        showToast('سبد استعلام خالی است؛ ابتدا کالایی را اضافه کنید.', 'error');
+        setFormError('سبد استعلام خالی است؛ ابتدا حداقل یک کالا به سبد اضافه کنید.');
         return;
       }
-      if (name === '') {
-        showToast('لطفاً نام خریدار را وارد کنید.', 'error');
+      if (name.length < 3) {
+        setFormError('لطفاً نام خریدار یا نام شرکت را کامل وارد کنید.');
         return;
       }
-      if (phone === '') {
-        showToast('لطفاً شماره تماس خریدار را وارد کنید.', 'error');
+      if (!/^09\d{9}$/.test(normalizedPhone)) {
+        setFormError('شماره موبایل معتبر نیست (مثال صحیح: ۰۹۱۲۳۴۵۶۷۸۹).');
         return;
       }
 
+      setFormError('');
+      const submittedItems = quoteItems.map(function (item) {
+        return { name: item.name, qty: item.qty, price: 2500000, discountPct: 0 };
+      });
       const count = quoteItems.length;
       quoteItems = [];
       updateBadge();
       closeModal();
-      showToast('درخواست استعلام شما با ' + toFa(count) + ' قلم کالا ثبت شد. پس از بررسی و ثبت قیمت، پیش‌فاکتور برایتان ارسال می‌شود.', 'success');
+      if (submittedItems.length > 0) {
+        simItems = submittedItems;
+        const buyerInput = document.getElementById('sim-buyer-name');
+        if (buyerInput) {
+          buyerInput.value = name;
+        }
+        renderPricingSim();
+      }
+      showToast('درخواست استعلام شما با ' + toFa(count) + ' قلم کالا ثبت شد و در میز قیمت‌گذاری پایین صفحه بارگذاری گردید.', 'success');
     }
+
+    /* Interactive Split Live Pricing Desk + Live Mini Proforma Sheet */
+    const defaultBuyerName = 'مهندس رضا کریمی / کارگاه فنی کاسپین';
+    const defaultSimValidity = '۷۲ ساعت';
+    let currentSimValidity = defaultSimValidity;
+
+    const defaultSimItems = [
+      { name: 'کابینت آشپزخانه سفارشی (متر طول)', qty: 6, price: 12500000, discountPct: 5 },
+      { name: 'پنل خورشیدی ۵۵۰ وات مونوکریستال', qty: 4, price: 8900000, discountPct: 0 },
+      { name: 'لوله مانیسمان رده ۴۰ (۶ اینچ)', qty: 12, price: 1950000, discountPct: 3 }
+    ];
+
+    let simItems = defaultSimItems.map(function (item) {
+      return { name: item.name, qty: item.qty, price: item.price, discountPct: item.discountPct };
+    });
+
+    function parseNum(value) {
+      const cleaned = toEnDigits(String(value || '')).replace(/[^0-9]/g, '');
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    function formatToman(amount) {
+      const rounded = Math.max(0, Math.round(amount));
+      return toFa(rounded.toLocaleString('en-US')) + ' تومان';
+    }
+
+    function setSimValidity(btnEl) {
+      if (!btnEl) return;
+      currentSimValidity = btnEl.getAttribute('data-validity') || defaultSimValidity;
+      document.querySelectorAll('.validity-btn').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn === btnEl);
+      });
+      recalcPricingSim();
+    }
+
+    function renderPricingSim() {
+      const tbody = document.getElementById('sim-tbody');
+      if (!tbody) return;
+      let html = '';
+      simItems.forEach(function (item, idx) {
+        html +=
+          '<tr>' +
+            '<td class="sim-item-name">' + item.name + '</td>' +
+            '<td class="sim-qty-cell tabular">' + toFa(item.qty) + '</td>' +
+            '<td>' +
+              '<div class="sim-input-cell">' +
+                '<input type="text" class="sim-input tabular" inputmode="numeric" value="' + item.price + '" aria-label="قیمت واحد ' + item.name + '" oninput="updateSimField(' + idx + ', \'price\', this.value)">' +
+                '<span class="sim-price-hint tabular" id="sim-price-hint-' + idx + '">' + formatToman(item.price) + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td><input type="text" class="sim-input sim-input-sm tabular" inputmode="numeric" value="' + item.discountPct + '" aria-label="درصد تخفیف ' + item.name + '" oninput="updateSimField(' + idx + ', \'discountPct\', this.value)"></td>' +
+            '<td class="sim-row-total tabular" id="sim-row-total-' + idx + '">۰ تومان</td>' +
+          '</tr>';
+      });
+      tbody.innerHTML = html;
+      recalcPricingSim();
+    }
+
+    function updateSimField(idx, field, rawVal) {
+      if (!simItems[idx]) return;
+      let num = parseNum(rawVal);
+      if (field === 'discountPct' && num > 100) {
+        num = 100;
+      }
+      simItems[idx][field] = num;
+      recalcPricingSim();
+    }
+
+    function recalcPricingSim() {
+      let subtotal = 0;
+      let rowDiscountSum = 0;
+      const sheetList = document.getElementById('sheet-items-list');
+      if (sheetList) {
+        sheetList.textContent = '';
+      }
+
+      simItems.forEach(function (item, idx) {
+        const gross = item.qty * item.price;
+        const pct = Math.min(100, Math.max(0, item.discountPct));
+        const disc = Math.round(gross * (pct / 100));
+        const net = gross - disc;
+        subtotal += gross;
+        rowDiscountSum += disc;
+
+        const hintEl = document.getElementById('sim-price-hint-' + idx);
+        if (hintEl) {
+          hintEl.textContent = formatToman(item.price);
+        }
+        const rowCell = document.getElementById('sim-row-total-' + idx);
+        if (rowCell) {
+          rowCell.textContent = formatToman(net);
+        }
+
+        if (sheetList) {
+          const li = document.createElement('li');
+          const info = document.createElement('span');
+          info.className = 'proforma-item-info';
+
+          const title = document.createElement('span');
+          title.className = 'proforma-item-title';
+          title.textContent = item.name;
+
+          const calc = document.createElement('span');
+          calc.className = 'proforma-item-calc';
+          calc.textContent = toFa(item.qty) + ' × ' + formatToman(item.price) + (pct > 0 ? ' · تخفیف ' + toFa(pct) + '٪' : '');
+
+          info.appendChild(title);
+          info.appendChild(calc);
+
+          const netEl = document.createElement('span');
+          netEl.className = 'proforma-item-net';
+          netEl.textContent = formatToman(net);
+
+          li.appendChild(info);
+          li.appendChild(netEl);
+          sheetList.appendChild(li);
+        }
+      });
+
+      const buyerInput = document.getElementById('sim-buyer-name');
+      const buyerText = buyerInput && buyerInput.value.trim() ? buyerInput.value.trim() : 'خریدار ثبت‌نشده';
+      const sheetBuyer = document.getElementById('sheet-buyer');
+      if (sheetBuyer) sheetBuyer.textContent = buyerText;
+
+      const sheetValidity = document.getElementById('sheet-validity');
+      if (sheetValidity) sheetValidity.textContent = 'اعتبار: ' + currentSimValidity;
+
+      const sheetCount = document.getElementById('sheet-item-count');
+      if (sheetCount) sheetCount.textContent = toFa(simItems.length) + ' ردیف';
+
+      const extraDiscInput = document.getElementById('sim-extra-discount');
+      const extraDisc = parseNum(extraDiscInput ? extraDiscInput.value : 0);
+      const extraDiscHint = document.getElementById('sim-extra-discount-hint');
+      if (extraDiscHint) extraDiscHint.textContent = formatToman(extraDisc);
+
+      const totalDiscount = Math.min(subtotal, rowDiscountSum + extraDisc);
+      const taxable = Math.max(0, subtotal - totalDiscount);
+      const vatChecked = document.getElementById('sim-vat-toggle') && document.getElementById('sim-vat-toggle').checked;
+      const vatAmount = vatChecked ? Math.round(taxable * 0.1) : 0;
+      const grandTotal = taxable + vatAmount;
+
+      document.getElementById('sim-subtotal').textContent = formatToman(subtotal);
+      document.getElementById('sim-discount-total').textContent = formatToman(totalDiscount);
+      document.getElementById('sim-vat-total').textContent = formatToman(vatAmount);
+      document.getElementById('sim-grand-total').textContent = formatToman(grandTotal);
+    }
+
+    function resetPricingSim() {
+      simItems = defaultSimItems.map(function (item) {
+        return { name: item.name, qty: item.qty, price: item.price, discountPct: item.discountPct };
+      });
+      const buyerInput = document.getElementById('sim-buyer-name');
+      if (buyerInput) buyerInput.value = defaultBuyerName;
+      currentSimValidity = defaultSimValidity;
+      document.querySelectorAll('.validity-btn').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-validity') === defaultSimValidity);
+      });
+      const extraDiscInput = document.getElementById('sim-extra-discount');
+      if (extraDiscInput) extraDiscInput.value = '0';
+      const vatToggle = document.getElementById('sim-vat-toggle');
+      if (vatToggle) vatToggle.checked = true;
+      renderPricingSim();
+    }
+
+    renderPricingSim();
+
+    let lastLightboxTrigger = null;
+
+    function openLightbox(imgEl) {
+      const modal = document.getElementById('lightbox-modal');
+      const targetImg = document.getElementById('lightbox-img');
+      const captionEl = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+      if (!modal || !targetImg) return;
+
+      lastLightboxTrigger = imgEl;
+      targetImg.src = imgEl.currentSrc || imgEl.src;
+      targetImg.alt = imgEl.alt || '';
+      captionEl.textContent = imgEl.alt || '';
+      modal.classList.add('is-open');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      if (!modal || !modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+        lastLightboxTrigger.focus();
+      }
+      lastLightboxTrigger = null;
+    }
+
+    function handleLightboxClick(event) {
+      if (event.target && event.target.id === 'lightbox-modal') {
+        closeLightbox();
+      }
+    }
+
+    document.querySelectorAll('.editorial-figure img').forEach(function (img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', (img.alt || 'تصویر') + ' — بزرگ‌نمایی');
+      img.addEventListener('click', function () {
+        openLightbox(img);
+      });
+      img.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+
+    window.addEventListener('scroll', syncFloatingBasket, { passive: true });
+    syncFloatingBasket();
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeLightbox();
+        closeModal();
+      }
+    });
   </script>
 </body>
 </html>
